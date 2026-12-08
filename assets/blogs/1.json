@@ -1,10 +1,8 @@
-[
-  {
-    "date": "8th December 2026",
-    "title": "Hello, World!",
-    "caption": "the first proper blog post",
-    "categories": ["Projects", "Blogs", "notbingsa.cc"],
-    "content": ["Hello! This is a testing blog post which is written in the *new* blog system, where I can use [Markdown](https://en.wikipedia.org/wiki/Markdown) (*and maybe some custom things*)",
-    "I may create an entirely *new* v3 for blogs, but I would have to add support for older blogs (or just bin/convert them)"]
-  },
-]
+{
+  "date": "8th December 2026",
+  "title": "Hello, World!",
+  "caption": "the first proper blog post",
+  "categories": ["Projects", "Blogs", "notbingsa.cc"],
+  "content": ["Hello! This is a testing blog post which is written in the *new* blog system, where I can use [Markdown](https://en.wikipedia.org/wiki/Markdown) (*and maybe some custom things*)",
+  "I may create an entirely *new* v3 for blogs, but I would have to add support for older blogs (or just bin/convert them)"]
+}
