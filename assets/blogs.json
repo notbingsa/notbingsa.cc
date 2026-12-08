@@ -1,0 +1,23 @@
+[
+  {
+    "id": "how-notbingsa-works",
+    "date": "7th December 2026",
+    "title": "How notbingsa.cc & honsescan work under the hood",
+    "caption": "a long deep dive into single-file architecture, proof-of-work, and zero-bloat design",
+    "categories": ["notbingsa.cc", "Dev", "Security"],
+    "content": [
+      "First paragraph...",
+      "Second paragraph..."
+    ]
+  },
+  {
+    "id": "welcome-to-notbingsa",
+    "date": "7th December 2026",
+    "title": "Welcome to notbingsa.cc",
+    "caption": "first post on the site",
+    "categories": ["notbingsa.cc", "Updates"],
+    "content": [
+      "Hey, welcome to notbingsa.cc! This is the first post on the site."
+    ]
+  }
+]
