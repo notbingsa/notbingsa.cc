@@ -1,0 +1,9 @@
+-- yo this some template thats also a mini guide
+-- i made everything one word so its selectable with 2 clicks (im lazy)
+{
+  "date": "XthMonthYear",
+  "title": "bigtitleforsearch",
+  "caption": "littleexplainer",
+  "categories": ["organised"],
+  "content": ["holybrothissyapping"]
+}
