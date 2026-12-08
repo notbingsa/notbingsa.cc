@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>notbingsa.cc</title>
-  <!-- Load Inter font and Font Awesome icons -->
+  <!-- Load Inter & Lexend fonts, Font Awesome icons, and Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700&family=Lexend:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -17,6 +18,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
+            display: ['Lexend', 'Inter', 'sans-serif'],
           },
           colors: {
             base00: '#0b0c10',
@@ -29,140 +31,448 @@
       },
     };
   </script>
+  <style>
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    .domain-title {
+      display: block;
+      margin: 0;
+      font-family: "Lexend", "Inter", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 48px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      color: #ffffff;
+    }
+
+    /* Subtle custom scrollbar for the projects list on tall content */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2430;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2c3344;
+    }
+  </style>
 </head>
-<body class="bg-base00 text-base05 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-accent/30 selection:text-base05">
+<body class="bg-base00 text-base05 font-sans min-h-dvh w-full flex flex-col justify-between antialiased selection:bg-accent/30 selection:text-base05 overflow-x-hidden">
 
-  <!-- Main centered profile & socials inspired by the provided snippet -->
-  <main id="home-view" class="w-full max-w-xl mx-auto px-6 py-16 text-center my-auto">
-    <div id="home" class="inline-block px-4 py-2 select-none">
-      <h1 id="top" class="text-4xl sm:text-5xl tracking-tight font-bold text-base05">
-        notbingsa.cc
-      </h1>
-    </div>
-
-    <!-- Social links using Font Awesome with tooltips appearing below -->
-    <ul class="socials mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4" aria-label="Social links">
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="https://github.com/notbingsa"
-          aria-label="GitHub Profile"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-brands fa-github text-lg"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          GitHub
-        </span>
-      </li>
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="https://github.com/notbingsa/notbingsa.cc"
-          aria-label="Source Code"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-solid fa-code text-base"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          Source Code
-        </span>
-      </li>
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="mailto:bingsa@notbingsa.cc"
-          aria-label="Email"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-solid fa-envelope text-lg"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          Email
-        </span>
-      </li>
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="https://discord.com/users/1048904728651763792"
-          aria-label="Discord Profile"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-brands fa-discord text-lg"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          Discord
-        </span>
-      </li>
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="https://tiktok.com/@lincolnsfunnytho"
-          aria-label="TikTok Profile"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-brands fa-tiktok text-lg"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          TikTok
-        </span>
-      </li>
-      <li class="relative group/tip">
-        <a
-          rel="nofollow"
-          target="_blank"
-          href="https://open.spotify.com/user/31oascp66neaajsdtmvwq626mpdy"
-          aria-label="Spotify Profile"
-          class="w-11 h-11 rounded-xl bg-base01 border border-white/10 flex items-center justify-center text-base04 hover:text-base05 hover:border-accent/60 hover:-translate-y-0.5 transition-all"
-        >
-          <i class="fa-brands fa-spotify text-lg"></i>
-        </a>
-        <span
-          role="tooltip"
-          class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-2 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-2 transition-all duration-150 px-2.5 py-1 rounded-lg bg-base01 border border-white/10 text-xs font-medium text-base05 whitespace-nowrap shadow-lg"
-        >
-          Spotify
-        </span>
-      </li>
-    </ul>
-
-    <!-- honsescan proof-of-work verification block (no redo buttons) -->
-    <section id="honsescan-gate" class="mt-10 mx-auto w-full max-w-[360px] flex flex-col items-center gap-3 text-center">
+  <!-- Full-screen honsescan loading overlay that fades out once verified -->
+  <div
+    id="honsescan-gate"
+    role="status"
+    aria-live="polite"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-base00 px-6 text-center transition-opacity duration-500 ease-out opacity-100"
+  >
+    <div class="w-full max-w-sm lg:max-w-md xl:max-w-lg flex flex-col items-center gap-3.5 lg:gap-4 xl:gap-5">
       <img
         src="https://media.tenor.com/pHsc-VB8NccAAAAi/horse-horses.gif"
         alt="honse"
-        class="w-[72px] h-[72px] object-contain rounded-xl bg-base01 border border-white/10"
-        onerror="this.onerror=null;this.src='https://placehold.co/72x72/14161d/e6edf3?text=honse';"
+        class="w-28 h-28 sm:w-32 sm:h-32 lg:w-44 lg:h-44 xl:w-52 xl:h-52 object-contain rounded-2xl"
+        onerror="this.onerror=null;this.src='https://placehold.co/128x128/0b0c10/e6edf3?text=honse';"
       />
-      <div class="text-lg font-bold tracking-wide text-base05">honsescan</div>
-      <div id="scan-status" class="text-sm text-base04 min-h-[20px]">scanning for bots...</div>
+      <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-wide text-base05 leading-none">honsescan</div>
+      <div id="scan-status" class="text-sm sm:text-base lg:text-lg xl:text-xl text-base04 min-h-[24px] lg:min-h-[28px] max-w-full break-words leading-snug">scanning for bots...</div>
+    </div>
+  </div>
+
+  <!-- Top Header Bar with brand on left and Home / Projects / Blogs navigation -->
+  <header class="w-full border-b border-white/10 bg-base00/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <button
+        id="brand-home-btn"
+        type="button"
+        class="text-sm sm:text-base font-bold tracking-tight text-base05 hover:text-accent transition-colors cursor-pointer"
+        style="font-family: 'Lexend', 'Inter', sans-serif;"
+      >
+        notbingsa.cc
+      </button>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <button
+          id="nav-home-btn"
+          type="button"
+          aria-current="page"
+          class="px-3 py-1.5 rounded-lg font-medium text-base05 bg-base01 border border-white/15 transition-colors cursor-pointer"
+        >
+          Home
+        </button>
+        <button
+          id="nav-projects-btn"
+          type="button"
+          aria-current="false"
+          class="px-3 py-1.5 rounded-lg font-medium text-base04 hover:text-base05 hover:bg-base01/70 border border-transparent transition-colors cursor-pointer"
+        >
+          Projects
+        </button>
+        <button
+          id="nav-blogs-btn"
+          type="button"
+          aria-current="false"
+          class="px-3 py-1.5 rounded-lg font-medium text-base04 hover:text-base05 hover:bg-base01/70 border border-transparent transition-colors cursor-pointer"
+        >
+          Blogs
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating Back to Blogs button that fades in near the top once the inline button scrolls off screen -->
+  <div
+    id="floating-back-wrapper"
+    class="fixed top-[4.25rem] left-0 right-0 z-20 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 ease-out"
+  >
+    <div class="w-full max-w-3xl mx-auto px-4 sm:px-8 flex justify-start pointer-events-none">
+      <button
+        id="floating-back-to-blogs-btn"
+        type="button"
+        tabindex="-1"
+        class="pointer-events-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-base01/95 backdrop-blur-md border border-white/15 text-xs font-medium text-base04 hover:text-white hover:border-white/30 shadow-lg transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+        <span>Back to Blogs</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Blogs Controls (Scroll to top on left, Reset filters on right when scrolling down) -->
+  <div
+    id="floating-blogs-wrapper"
+    class="fixed top-[4.25rem] left-0 right-0 z-20 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 ease-out"
+  >
+    <div class="w-full max-w-3xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-2 pointer-events-none">
+      <button
+        id="floating-scroll-top-btn"
+        type="button"
+        tabindex="-1"
+        class="pointer-events-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-base01/95 backdrop-blur-md border border-white/15 text-xs font-medium text-base04 hover:text-white hover:border-white/30 shadow-lg transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-up text-[11px]"></i>
+        <span>Scroll to top</span>
+      </button>
+
+      <button
+        id="floating-reset-filters-btn"
+        type="button"
+        tabindex="-1"
+        class="hidden pointer-events-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-base01/95 backdrop-blur-md border border-white/15 text-xs font-medium text-base04 hover:text-white hover:border-white/30 shadow-lg transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-rotate-left text-[11px]"></i>
+        <span>Reset filters</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area switching cleanly between Home, Projects, Blogs, and Blog Article -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-12 flex flex-col justify-center">
+
+    <!-- Centered Home View -->
+    <section
+      id="home-view"
+      aria-label="Home"
+      class="w-full flex flex-col items-center justify-center text-center my-auto"
+    >
+      <div id="home" class="inline-block px-2 sm:px-4 py-1 sm:py-2 select-none max-w-full">
+        <h1 id="top" class="domain-title break-words">
+          notbingsa.cc
+        </h1>
+      </div>
+
+      <!-- Bare / unboxed social icons with clean hover & focus tooltips -->
+      <ul class="socials mt-6 sm:mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-6 md:gap-7 max-w-full" aria-label="Social links">
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="https://github.com/notbingsa"
+            aria-label="GitHub Profile"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-brands fa-github text-lg sm:text-xl md:text-2xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            GitHub
+          </span>
+        </li>
+
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="https://github.com/notbingsa/notbingsa.cc"
+            aria-label="Source Code"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-solid fa-code text-base sm:text-lg md:text-xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            Source Code
+          </span>
+        </li>
+
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="mailto:bingsa@notbingsa.cc"
+            aria-label="Email"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-solid fa-envelope text-lg sm:text-xl md:text-2xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            Email
+          </span>
+        </li>
+
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="https://discord.com/users/1048904728651763792"
+            aria-label="Discord Profile"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-brands fa-discord text-lg sm:text-xl md:text-2xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            Discord
+          </span>
+        </li>
+
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="https://tiktok.com/@lincolnsfunnytho"
+            aria-label="TikTok Profile"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-brands fa-tiktok text-lg sm:text-xl md:text-2xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            TikTok
+          </span>
+        </li>
+
+        <li class="relative group/tip">
+          <a
+            rel="nofollow"
+            target="_blank"
+            href="https://open.spotify.com/user/31oascp66neaajsdtmvwq626mpdy"
+            aria-label="Spotify Profile"
+            class="inline-flex items-center justify-center p-1.5 text-base04 hover:text-white hover:-translate-y-0.5 transition-all"
+          >
+            <i class="fa-brands fa-spotify text-lg sm:text-xl md:text-2xl"></i>
+          </a>
+          <span
+            role="tooltip"
+            class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 translate-y-1 opacity-0 group-hover/tip:opacity-100 group-hover/tip:translate-y-1.5 group-focus-within/tip:opacity-100 group-focus-within/tip:translate-y-1.5 transition-all duration-150 px-2 py-0.5 rounded-md bg-base01 border border-white/10 text-[11px] font-medium text-base05 whitespace-nowrap shadow-lg z-20"
+          >
+            Spotify
+          </span>
+        </li>
+      </ul>
     </section>
+
+    <!-- Projects View (hidden by default until switched via header) -->
+    <section
+      id="projects-view"
+      aria-label="Projects"
+      class="hidden w-full my-auto"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-white/10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-base05" style="font-family: 'Lexend', 'Inter', sans-serif;">
+            Projects
+          </h2>
+          <p class="text-xs sm:text-sm text-base04 mt-1">
+            cool stuff i made
+          </p>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Project cards populated cleanly via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Blogs List View -->
+    <section
+      id="blogs-view"
+      aria-label="Blogs"
+      class="hidden w-full my-auto"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-white/10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-base05" style="font-family: 'Lexend', 'Inter', sans-serif;">
+            Blogs
+          </h2>
+          <p class="text-xs sm:text-sm text-base04 mt-1">
+            random thoughts, updates, and notes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search input and filter dropdown button -->
+      <div id="blogs-toolbar" class="mt-5 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass text-xs text-base04 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="blog-search-input"
+            type="search"
+            placeholder="Search blogs by title..."
+            aria-label="Search blogs by title"
+            class="w-full rounded-xl bg-base01 border border-white/10 focus:border-accent/60 focus:outline-none pl-9 pr-9 py-2.5 text-xs sm:text-sm text-base05 placeholder:text-base04/70 transition-colors"
+          />
+          <button
+            id="blog-search-clear"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-base04 hover:text-base05 text-xs cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter popover trigger & dropdown -->
+        <div id="blog-filter-dropdown-wrapper" class="relative shrink-0">
+          <button
+            id="blog-filter-toggle"
+            type="button"
+            aria-label="Filter blogs by category"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="blog-filter-popover"
+            class="group relative inline-flex items-center justify-center w-10 h-10 rounded-xl bg-base01 border border-white/10 hover:border-white/25 text-base04 hover:text-base05 active:scale-95 transition-all duration-200 ease-out cursor-pointer"
+          >
+            <i
+              id="blog-filter-icon"
+              class="fa-solid fa-filter text-sm transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110"
+            ></i>
+            <span
+              id="blog-filter-count"
+              class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-base05 text-base00 text-[10px] font-bold shadow-md transition-transform duration-200 scale-100"
+            >0</span>
+          </button>
+
+          <div
+            id="blog-filter-popover"
+            role="dialog"
+            aria-label="Filter blogs by category"
+            class="pointer-events-none opacity-0 scale-95 -translate-y-1.5 origin-top-right transition-all duration-200 ease-out absolute right-0 mt-2 w-56 rounded-xl bg-base01 border border-white/15 shadow-2xl p-3 z-30"
+          >
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-base04">Categories</span>
+              <button
+                id="blog-filters-reset"
+                type="button"
+                class="hidden text-[11px] font-medium text-base04 hover:text-base05 transition-colors cursor-pointer"
+              >
+                Reset filters
+              </button>
+            </div>
+
+            <div
+              id="blog-category-filters"
+              role="group"
+              aria-label="Category options"
+              class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-0.5"
+            >
+              <!-- Category checkboxes populated cleanly via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="blogs-list" class="mt-5 flex flex-col gap-4">
+        <!-- Clickable blog post cards populated cleanly via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Single Blog Article Reader View -->
+    <section
+      id="blog-article-view"
+      aria-label="Blog Article"
+      class="hidden w-full my-auto"
+    >
+      <div class="pb-5 border-b border-white/10">
+        <button
+          id="back-to-blogs-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-base04 hover:text-accent transition-colors cursor-pointer mb-4"
+        >
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          <span>Back to Blogs</span>
+        </button>
+
+        <h1
+          id="article-title"
+          class="text-2xl sm:text-4xl font-extrabold tracking-tight text-base05 leading-tight"
+          style="font-family: 'Lexend', 'Inter', sans-serif;"
+        ></h1>
+
+        <!-- Caption directly below title with full width -->
+        <p
+          id="article-caption"
+          class="mt-2.5 text-xs sm:text-sm text-base04 italic leading-relaxed"
+        ></p>
+
+        <!-- Clean metadata row: date + category badges -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-1.5 text-xs text-base04">
+            <i class="fa-regular fa-calendar text-[11px] text-accent/80"></i>
+            <span id="article-date"></span>
+          </div>
+
+          <div
+            id="article-badges"
+            class="flex flex-wrap items-center gap-1.5"
+          ></div>
+        </div>
+      </div>
+
+      <article
+        id="article-body"
+        class="mt-6 space-y-4 text-sm sm:text-base text-base05/90 leading-relaxed"
+      ></article>
+    </section>
+
   </main>
 
-  <!-- Minimal footer -->
-  <footer class="w-full max-w-2xl mx-auto px-6 pb-6 text-center text-xs text-base04">
-    <p>&copy; <span id="year"></span> notbingsa.cc</p>
-  </footer>
+  <!-- Bottom-right toast notification stack container (up to 5 active toasts) -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    class="fixed bottom-4 right-4 z-50 pointer-events-none flex flex-col items-end gap-2 max-w-[calc(100vw-2rem)]"
+  ></div>
 
   <script>
     // Proof-of-work storage constants and state for honsescan
@@ -170,8 +480,29 @@
     const CACHE_KEY = "/__honsescan_verified__";
     const WINDOW_PREFIX = "honsescan:";
     const SESSION_KEY = "honsescan_verified_session";
+    const PROOF_TTL_MS = 30 * 1000;
     const memoryProof = { data: null };
     let scanRunId = 0;
+    let dismissTimer = null;
+
+    // Fade out the loading overlay and reveal the page once honsescan succeeds
+    function revealPageAfterSuccess() {
+      const gate = document.getElementById("honsescan-gate");
+      if (!gate) return;
+
+      if (dismissTimer) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+
+      dismissTimer = setTimeout(() => {
+        gate.classList.remove("opacity-100");
+        gate.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => {
+          gate.remove();
+        }, 520);
+      }, 450);
+    }
 
     // Update the honsescan status label safely for the active scan run
     function setStatus(text, isSuccess = false, expectedRunId = null) {
@@ -182,6 +513,18 @@
       el.classList.toggle("font-semibold", isSuccess);
       el.classList.toggle("text-base04", !isSuccess);
       el.textContent = text;
+      if (isSuccess) {
+        revealPageAfterSuccess();
+      }
+    }
+
+    // Validate proof structure and ensure it has not expired past 30 seconds
+    function isProofValid(payload) {
+      if (!payload || !payload.verified) return false;
+      if (typeof payload.expiresAt === "number") {
+        return Date.now() < payload.expiresAt;
+      }
+      return false;
     }
 
     // Read any verification proof stored in sessionStorage
@@ -190,7 +533,7 @@
         const raw = window.sessionStorage.getItem(SESSION_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        return parsed && parsed.verified ? parsed : null;
+        return isProofValid(parsed) ? parsed : null;
       } catch {
         return null;
       }
@@ -209,7 +552,8 @@
         if (typeof window.name !== "string" || !window.name.startsWith(WINDOW_PREFIX)) {
           return null;
         }
-        return JSON.parse(window.name.slice(WINDOW_PREFIX.length));
+        const parsed = JSON.parse(window.name.slice(WINDOW_PREFIX.length));
+        return isProofValid(parsed) ? parsed : null;
       } catch {
         return null;
       }
@@ -238,7 +582,8 @@
         if (!cache) return null;
         const match = await withTimeout(cache.match(CACHE_KEY));
         if (!match) return null;
-        return await withTimeout(match.json());
+        const parsed = await withTimeout(match.json());
+        return isProofValid(parsed) ? parsed : null;
       } catch {
         return null;
       }
@@ -257,9 +602,10 @@
       } catch {}
     }
 
-    // Check memory, sessionStorage, window.name, and Cache Storage for an existing proof
+    // Check memory, sessionStorage, window.name, and Cache Storage for a valid unexpired proof
     async function loadExistingProof() {
-      if (memoryProof.data && memoryProof.data.verified) return memoryProof.data;
+      if (isProofValid(memoryProof.data)) return memoryProof.data;
+      memoryProof.data = null;
 
       const sessProof = readSessionProof();
       if (sessProof) {
@@ -268,14 +614,14 @@
       }
 
       const winProof = parseWindowProof();
-      if (winProof && winProof.verified) {
+      if (winProof) {
         memoryProof.data = winProof;
         writeSessionProof(winProof);
         return winProof;
       }
 
       const cacheProof = await readCacheProof();
-      if (cacheProof && cacheProof.verified) {
+      if (cacheProof) {
         memoryProof.data = cacheProof;
         writeSessionProof(cacheProof);
         writeWindowProof(cacheProof);
@@ -285,12 +631,16 @@
       return null;
     }
 
-    // Save verified proof across all available storage layers
+    // Save verified proof with a 30-second expiration across all available storage layers
     async function saveProof(payload) {
-      memoryProof.data = payload;
-      writeSessionProof(payload);
-      writeWindowProof(payload);
-      await writeCacheProof(payload);
+      const timedPayload = {
+        ...payload,
+        expiresAt: Date.now() + PROOF_TTL_MS
+      };
+      memoryProof.data = timedPayload;
+      writeSessionProof(timedPayload);
+      writeWindowProof(timedPayload);
+      await writeCacheProof(timedPayload);
     }
 
     // Compute a SHA-256 hex digest with a deterministic fallback hash
@@ -352,29 +702,655 @@
           if (currentRun !== scanRunId) return;
 
           setStatus(`yup, you're real! (time took: ${timeTook})`, true, currentRun);
-          break;
+          return;
         }
 
-        const now = performance.now();
-        if (now - sliceStart >= 12) {
-          setStatus("scanning for bots...", false, currentRun);
-          await new Promise((r) => setTimeout(r, 0));
-          if (currentRun !== scanRunId) return;
+        if (performance.now() - sliceStart >= 12) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
           sliceStart = performance.now();
         }
       }
     }
 
+    // Project list rendered inside the Projects tab
+    const SITE_PROJECTS = [
+      {
+        title: 'notbingsa.cc',
+        category: 'notbingsa.cc',
+        description: 'a cool site where i can show/host things',
+        goLabel: 'Go',
+        sourceLabel: 'Source Code',
+        sourceHref: 'https://github.com/notbingsa/notbingsa.cc',
+        howLabel: 'How?'
+      }
+    ];
+
+    // Blog articles loaded dynamically from ./assets/blogs.json (with fallback to https://notbingsa.cc/assets/blogs.json)
+    const FALLBACK_BLOG_POSTS = [
+      {
+        id: 'how-notbingsa-works',
+        date: '7th December 2026',
+        title: 'How notbingsa.cc & honsescan work under the hood',
+        caption: 'a long deep dive into single-file architecture, proof-of-work, and zero-bloat design',
+        categories: ['notbingsa.cc', 'Dev', 'Security'],
+        content: [
+          'When putting together notbingsa.cc, the main goal was keeping everything absurdly fast, self-contained, and completely free of unnecessary backend servers or bloated frameworks. The entire site lives inside a single HTML document with zero build steps, zero external databases, and instant view switching.',
+          'Instead of routing through separate pages or triggering full browser reloads every time you click between Home, Projects, and Blogs, the top navigation simply toggles visibility across lightweight semantic sections. That means zero flash of unstyled content, instant state preservation, and smooth scrolling without losing your place.',
+          'Then there is honsescan—the little gate you see before entering the page. Most bot checks rely on third-party scripts that track your mouse movements, fingerprint your browser, or force you to click tiny squares of traffic lights. honsescan takes a completely different approach using pure client-side SHA-256 proof-of-work via the Web Crypto API.',
+          'Every time a fresh scan starts, the browser generates a cryptographically random seed and begins incrementing a nonce, hashing the combined string until it finds a digest starting with four leading zeroes. On a normal human device, finding roughly one in sixty-five thousand hashes takes only a fraction of a second.',
+          'To make sure the page never freezes or stutters while computing hashes, the loop measures elapsed execution time in small twelve-millisecond slices. Whenever a slice finishes, it yields control back to the browser event loop with a zero-millisecond timer so the horse animation keeps spinning smoothly at full framerate.',
+          'Once a valid nonce is found, the proof payload is stamped with a thirty-second expiration window and saved across four resilient layers: in-memory state, sessionStorage, window.name, and the browser Cache Storage API. If you refresh within thirty seconds, honsescan verifies the timestamp and skips the scan immediately.',
+          'Even the toast notification stack in the Projects tab follows the same minimal philosophy. Clicking the Go button appends a fresh notification at the bottom of a fixed flex container, naturally pushing older toasts upward while smoothly sliding the oldest one off the right edge once more than five stack up.',
+          'Keeping everything transparent, readable, and self-contained makes it effortless to tweak styles, add new blog entries right into the script array, and host the whole site anywhere static files can live.'
+        ]
+      },
+      {
+        id: 'welcome-to-notbingsa',
+        date: '7th December 2026',
+        title: 'Welcome to notbingsa.cc',
+        caption: 'first post on the site',
+        categories: ['notbingsa.cc', 'Updates'],
+        content: [
+          'Hey, welcome to notbingsa.cc! This is the first post on the site.',
+          'I wanted a clean, minimal spot on the internet to keep all my socials, links, projects, and random write-ups in one place without any unnecessary clutter.',
+          'You can swap this placeholder text out whenever you want by editing the content array inside assets/blogs.json.'
+        ]
+      }
+    ];
+
+    let BLOG_POSTS = [...FALLBACK_BLOG_POSTS];
+
+    /**
+     * Loads blog posts from ./assets/blogs.json, falling back to https://notbingsa.cc/assets/blogs.json if unavailable,
+     * and notifies the user via toast whether local, online, or built-in fallback blogs are active.
+     */
+    async function loadBlogPosts() {
+      const sources = [
+        { url: './assets/blogs.json', label: 'Found local blogs!' },
+        { url: 'https://notbingsa.cc/assets/blogs.json', label: 'Found online blogs as fallback.' }
+      ];
+
+      for (const source of sources) {
+        try {
+          const response = await fetch(source.url, { cache: 'no-cache' });
+          if (!response.ok) continue;
+
+          const data = await response.json();
+          const posts = Array.isArray(data) ? data : data?.posts;
+
+          if (Array.isArray(posts)) {
+            BLOG_POSTS = posts;
+            renderBlogCategoryFilters();
+            renderBlogsList();
+            showToast(source.label);
+            return;
+          }
+        } catch {
+          // Try the next source if this fetch fails
+        }
+      }
+
+      showToast('Using built-in fallback blogs');
+    }
+
+    const MAX_TOASTS = 5;
+
+    /**
+     * Escapes text before injecting into HTML strings.
+     * @param {string} value
+     * @returns {string}
+     */
+    function escapeText(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Renders monochrome category badge pills for a blog post.
+     * @param {string[]} categories
+     * @returns {string}
+     */
+    function renderCategoryBadges(categories) {
+      return (categories || [])
+        .map(
+          (cat) => `
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/5 border border-white/10 text-base04">
+              ${escapeText(cat)}
+            </span>
+          `
+        )
+        .join('');
+    }
+
+    /**
+     * Dismisses a toast notification by sliding it out to the right.
+     * @param {HTMLElement} toast
+     */
+    function dismissToast(toast) {
+      if (!toast || toast.dataset.dismissing === 'true') return;
+      toast.dataset.dismissing = 'true';
+      toast.classList.remove('opacity-100', 'translate-x-0', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-x-full');
+      setTimeout(() => {
+        toast.remove();
+      }, 250);
+    }
+
+    /**
+     * Shows a bottom-right toast notification, stacking up to 5 and sliding the oldest off to the right.
+     * @param {string} message
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const activeToasts = Array.from(
+        container.querySelectorAll('[data-toast="true"]:not([data-dismissing="true"])')
+      );
+      if (activeToasts.length >= MAX_TOASTS) {
+        dismissToast(activeToasts[0]);
+      }
+
+      const toast = document.createElement('div');
+      toast.dataset.toast = 'true';
+      toast.className =
+        'pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-base01/95 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-base05 shadow-xl opacity-0 translate-y-2 transition-all duration-200 ease-out';
+      toast.innerHTML = `
+        <i class="fa-solid fa-circle-info text-accent text-xs"></i>
+        <span>${escapeText(message)}</span>
+      `;
+
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
+      });
+
+      setTimeout(() => {
+        dismissToast(toast);
+      }, 3000);
+    }
+
+    /**
+     * Renders project cards into the Projects view (2-column grid layout).
+     */
+    function renderProjectsView() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      grid.innerHTML = SITE_PROJECTS.map(
+        (item) => `
+          <article class="rounded-xl bg-base01 border border-white/10 hover:border-accent/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-base05">${escapeText(item.title)}</h3>
+              <p class="mt-2 text-xs sm:text-sm text-base04 leading-relaxed">${escapeText(item.description)}</p>
+            </div>
+            <div class="pt-1 flex flex-nowrap items-center gap-2">
+              <button
+                type="button"
+                data-project-go="true"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                <span>${escapeText(item.goLabel)}</span>
+              </button>
+
+              <a
+                href="${escapeText(item.sourceHref)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors"
+              >
+                <i class="fa-solid fa-code text-[10px]"></i>
+                <span>${escapeText(item.sourceLabel)}</span>
+              </a>
+
+              <button
+                type="button"
+                data-project-category="${escapeText(item.category || item.title)}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              >
+                <i class="fa-regular fa-circle-question text-[10px]"></i>
+                <span>${escapeText(item.howLabel)}</span>
+              </button>
+            </div>
+          </article>
+        `
+      ).join('');
+
+      grid.querySelectorAll('[data-project-go]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast('You are already here!');
+        });
+      });
+
+      grid.querySelectorAll('[data-project-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-project-category');
+          setActiveView('blogs');
+          resetAllBlogFilters();
+          if (category) {
+            blogFilterState.selectedCategories.add(category);
+            renderBlogCategoryFilters();
+            renderBlogsList();
+          }
+        });
+      });
+    }
+
+    const blogFilterState = {
+      query: '',
+      selectedCategories: new Set(),
+      popoverOpen: false
+    };
+
+    /**
+     * Opens or closes the category filter popover dropdown with smooth scale/fade animation.
+     * @param {boolean} [forceState]
+     */
+    function toggleFilterPopover(forceState) {
+      const popover = document.getElementById('blog-filter-popover');
+      const toggleBtn = document.getElementById('blog-filter-toggle');
+      const filterIcon = document.getElementById('blog-filter-icon');
+      if (!popover || !toggleBtn) return;
+
+      const nextState =
+        typeof forceState === 'boolean' ? forceState : !blogFilterState.popoverOpen;
+
+      blogFilterState.popoverOpen = nextState;
+
+      popover.classList.toggle('pointer-events-none', !nextState);
+      popover.classList.toggle('opacity-0', !nextState);
+      popover.classList.toggle('scale-95', !nextState);
+      popover.classList.toggle('-translate-y-1.5', !nextState);
+      popover.classList.toggle('opacity-100', nextState);
+      popover.classList.toggle('scale-100', nextState);
+      popover.classList.toggle('translate-y-0', nextState);
+
+      toggleBtn.setAttribute('aria-expanded', String(nextState));
+      toggleBtn.classList.toggle('border-white/25', nextState);
+      toggleBtn.classList.toggle('text-base05', nextState);
+
+      if (filterIcon) {
+        filterIcon.classList.toggle('-rotate-12', nextState);
+        filterIcon.classList.toggle('scale-110', nextState);
+      }
+    }
+
+    /**
+     * Builds the monochrome category checkbox filters inside the filter dropdown popover.
+     */
+    function renderBlogCategoryFilters() {
+      const container = document.getElementById('blog-category-filters');
+      const countBadge = document.getElementById('blog-filter-count');
+      if (!container) return;
+
+      const allCategories = Array.from(
+        new Set(BLOG_POSTS.flatMap((post) => post.categories || []))
+      );
+
+      if (countBadge) {
+        const count = blogFilterState.selectedCategories.size;
+        countBadge.textContent = String(count);
+        countBadge.classList.toggle('hidden', count === 0);
+        if (count > 0) {
+          countBadge.classList.remove('scale-100');
+          countBadge.classList.add('scale-110');
+          setTimeout(() => {
+            countBadge.classList.remove('scale-110');
+            countBadge.classList.add('scale-100');
+          }, 150);
+        }
+      }
+
+      container.innerHTML = allCategories
+        .map((cat) => {
+          const checked = blogFilterState.selectedCategories.has(cat);
+          return `
+            <label
+              class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer select-none transition-colors ${
+                checked
+                  ? 'bg-white/10 text-base05'
+                  : 'text-base04 hover:text-base05 hover:bg-white/5'
+              }"
+            >
+              <input
+                type="checkbox"
+                value="${escapeText(cat)}"
+                ${checked ? 'checked' : ''}
+                class="w-3.5 h-3.5 rounded accent-[#e6edf3] bg-base00 border-white/25 cursor-pointer"
+              />
+              <span class="truncate">${escapeText(cat)}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.addEventListener('change', () => {
+          const cat = checkbox.value;
+          if (checkbox.checked) {
+            blogFilterState.selectedCategories.add(cat);
+          } else {
+            blogFilterState.selectedCategories.delete(cat);
+          }
+          renderBlogCategoryFilters();
+          renderBlogsList();
+        });
+      });
+    }
+
+    /**
+     * Resets both search query and selected category filters.
+     */
+    function resetAllBlogFilters() {
+      const blogSearchInput = document.getElementById('blog-search-input');
+      if (blogSearchInput) {
+        blogSearchInput.value = '';
+      }
+      blogFilterState.query = '';
+      blogFilterState.selectedCategories.clear();
+      renderBlogCategoryFilters();
+      renderBlogsList();
+    }
+
+    /**
+     * Renders clickable blog cards into the Blogs list view filtered by search query and checked categories.
+     */
+    function renderBlogsList() {
+      const list = document.getElementById('blogs-list');
+      const resetBtn = document.getElementById('blog-filters-reset');
+      const floatingResetBtn = document.getElementById('floating-reset-filters-btn');
+      const clearBtn = document.getElementById('blog-search-clear');
+      if (!list) return;
+
+      const query = blogFilterState.query.trim().toLowerCase();
+      const selected = blogFilterState.selectedCategories;
+      const hasActiveFilters = query.length > 0 || selected.size > 0;
+
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !hasActiveFilters);
+      }
+      if (floatingResetBtn) {
+        floatingResetBtn.classList.toggle('hidden', !hasActiveFilters);
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', query.length === 0);
+      }
+
+      const filteredPosts = BLOG_POSTS.filter((post) => {
+        const postCategories = post.categories || [];
+        const matchesCategory =
+          selected.size === 0 ||
+          Array.from(selected).every((cat) => postCategories.includes(cat));
+
+        if (!matchesCategory) return false;
+        if (!query) return true;
+
+        return String(post.title || '').toLowerCase().includes(query);
+      });
+
+      if (filteredPosts.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-xl bg-base01/60 border border-white/10 p-6 text-center">
+            <p class="text-sm text-base04">No blogs matched your search or selected categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filteredPosts.map((post) => `
+        <button
+          type="button"
+          data-blog-id="${escapeText(post.id)}"
+          class="w-full text-left rounded-xl bg-base01 border border-white/10 hover:border-accent/50 p-4 sm:p-5 flex flex-col gap-2 transition-colors cursor-pointer group"
+        >
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-semibold text-base05 group-hover:text-accent transition-colors">
+              ${escapeText(post.title)}
+            </h3>
+            <span class="text-[11px] text-base04 shrink-0">${escapeText(post.date)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-base04 leading-relaxed">
+            ${escapeText(post.caption)}
+          </p>
+          ${
+            post.categories && post.categories.length > 0
+              ? `<div class="pt-1 flex flex-wrap items-center gap-1.5">${renderCategoryBadges(post.categories)}</div>`
+              : ''
+          }
+        </button>
+      `).join('');
+
+      list.querySelectorAll('[data-blog-id]').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', () => {
+          const postId = cardBtn.getAttribute('data-blog-id');
+          openBlogArticle(postId);
+        });
+      });
+
+      updateFloatingControls();
+    }
+
+    /**
+     * Toggles the floating "Back to Blogs" pill on the article page and the
+     * floating "Scroll to top" + "Reset filters" pills on the Blogs list page.
+     */
+    function updateFloatingControls() {
+      // 1. Article view floating "Back to Blogs" pill
+      const backWrapper = document.getElementById('floating-back-wrapper');
+      const floatingBackBtn = document.getElementById('floating-back-to-blogs-btn');
+      const inlineBackBtn = document.getElementById('back-to-blogs-btn');
+      const articleView = document.getElementById('blog-article-view');
+
+      if (backWrapper && floatingBackBtn && inlineBackBtn && articleView) {
+        const isArticleVisible = !articleView.classList.contains('hidden');
+        const rect = inlineBackBtn.getBoundingClientRect();
+        const showArticlePill = isArticleVisible && rect.bottom < 56;
+
+        backWrapper.classList.toggle('opacity-0', !showArticlePill);
+        backWrapper.classList.toggle('-translate-y-2', !showArticlePill);
+        backWrapper.classList.toggle('opacity-100', showArticlePill);
+        backWrapper.classList.toggle('translate-y-0', showArticlePill);
+        floatingBackBtn.classList.toggle('pointer-events-none', !showArticlePill);
+        floatingBackBtn.classList.toggle('pointer-events-auto', showArticlePill);
+        floatingBackBtn.setAttribute('tabindex', showArticlePill ? '0' : '-1');
+      }
+
+      // 2. Blogs list floating "Scroll to top" (left) + "Reset filters" (right) pills
+      const blogsWrapper = document.getElementById('floating-blogs-wrapper');
+      const scrollTopBtn = document.getElementById('floating-scroll-top-btn');
+      const floatingResetBtn = document.getElementById('floating-reset-filters-btn');
+      const blogsToolbar = document.getElementById('blogs-toolbar');
+      const blogsView = document.getElementById('blogs-view');
+
+      if (blogsWrapper && scrollTopBtn && floatingResetBtn && blogsToolbar && blogsView) {
+        const isBlogsVisible = !blogsView.classList.contains('hidden');
+        const toolbarRect = blogsToolbar.getBoundingClientRect();
+        const showBlogsPills = isBlogsVisible && toolbarRect.bottom < 56;
+
+        blogsWrapper.classList.toggle('opacity-0', !showBlogsPills);
+        blogsWrapper.classList.toggle('-translate-y-2', !showBlogsPills);
+        blogsWrapper.classList.toggle('opacity-100', showBlogsPills);
+        blogsWrapper.classList.toggle('translate-y-0', showBlogsPills);
+
+        scrollTopBtn.classList.toggle('pointer-events-none', !showBlogsPills);
+        scrollTopBtn.classList.toggle('pointer-events-auto', showBlogsPills);
+        scrollTopBtn.setAttribute('tabindex', showBlogsPills ? '0' : '-1');
+
+        const canClickReset = showBlogsPills && !floatingResetBtn.classList.contains('hidden');
+        floatingResetBtn.classList.toggle('pointer-events-none', !canClickReset);
+        floatingResetBtn.classList.toggle('pointer-events-auto', canClickReset);
+        floatingResetBtn.setAttribute('tabindex', canClickReset ? '0' : '-1');
+      }
+    }
+
+    /**
+     * Opens an individual blog post in the article reader view.
+     * @param {string} postId
+     */
+    function openBlogArticle(postId) {
+      const post = BLOG_POSTS.find((item) => item.id === postId) || BLOG_POSTS[0];
+      if (!post) return;
+
+      const dateEl = document.getElementById('article-date');
+      const titleEl = document.getElementById('article-title');
+      const captionEl = document.getElementById('article-caption');
+      const badgesEl = document.getElementById('article-badges');
+      const bodyEl = document.getElementById('article-body');
+
+      if (dateEl) dateEl.textContent = post.date;
+      if (titleEl) titleEl.textContent = post.title;
+      if (captionEl) captionEl.textContent = post.caption;
+      if (badgesEl) {
+        badgesEl.innerHTML = renderCategoryBadges(post.categories || []);
+      }
+      if (bodyEl) {
+        bodyEl.innerHTML = post.content
+          .map((paragraph) => `<p>${escapeText(paragraph)}</p>`)
+          .join('');
+      }
+
+      setActiveView('blog-article');
+      requestAnimationFrame(updateFloatingControls);
+    }
+
+    /**
+     * Switches active navigation state and visible view between 'home', 'projects', 'blogs', and 'blog-article'.
+     * @param {'home'|'projects'|'blogs'|'blog-article'} viewName
+     */
+    function setActiveView(viewName) {
+      const homeView = document.getElementById('home-view');
+      const projectsView = document.getElementById('projects-view');
+      const blogsView = document.getElementById('blogs-view');
+      const blogArticleView = document.getElementById('blog-article-view');
+      const navHomeBtn = document.getElementById('nav-home-btn');
+      const navProjectsBtn = document.getElementById('nav-projects-btn');
+      const navBlogsBtn = document.getElementById('nav-blogs-btn');
+
+      const activeClasses = 'px-3 py-1.5 rounded-lg font-medium text-base05 bg-base01 border border-white/15 transition-colors cursor-pointer';
+      const inactiveClasses = 'px-3 py-1.5 rounded-lg font-medium text-base04 hover:text-base05 hover:bg-base01/70 border border-transparent transition-colors cursor-pointer';
+
+      if (homeView) homeView.classList.toggle('hidden', viewName !== 'home');
+      if (projectsView) projectsView.classList.toggle('hidden', viewName !== 'projects');
+      if (blogsView) blogsView.classList.toggle('hidden', viewName !== 'blogs');
+      if (blogArticleView) blogArticleView.classList.toggle('hidden', viewName !== 'blog-article');
+
+      const isBlogsSection = viewName === 'blogs' || viewName === 'blog-article';
+
+      if (navHomeBtn) {
+        navHomeBtn.setAttribute('aria-current', String(viewName === 'home'));
+        navHomeBtn.className = viewName === 'home' ? activeClasses : inactiveClasses;
+      }
+
+      if (navProjectsBtn) {
+        navProjectsBtn.setAttribute('aria-current', String(viewName === 'projects'));
+        navProjectsBtn.className = viewName === 'projects' ? activeClasses : inactiveClasses;
+      }
+
+      if (navBlogsBtn) {
+        navBlogsBtn.setAttribute('aria-current', String(isBlogsSection));
+        navBlogsBtn.className = isBlogsSection ? activeClasses : inactiveClasses;
+      }
+
+      toggleFilterPopover(false);
+      updateFloatingControls();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // Wrap initialization and start honsescan safely
     try {
-      const yearEl = document.getElementById("year");
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+      renderProjectsView();
+      renderBlogCategoryFilters();
+      renderBlogsList();
+      loadBlogPosts();
+
+      const brandHomeBtn = document.getElementById("brand-home-btn");
+      const navHomeBtn = document.getElementById("nav-home-btn");
+      const navProjectsBtn = document.getElementById("nav-projects-btn");
+      const navBlogsBtn = document.getElementById("nav-blogs-btn");
+      const backToBlogsBtn = document.getElementById("back-to-blogs-btn");
+      const floatingBackToBlogsBtn = document.getElementById("floating-back-to-blogs-btn");
+      const floatingScrollTopBtn = document.getElementById("floating-scroll-top-btn");
+      const floatingResetFiltersBtn = document.getElementById("floating-reset-filters-btn");
+      const blogSearchInput = document.getElementById("blog-search-input");
+      const blogSearchClear = document.getElementById("blog-search-clear");
+      const blogFiltersReset = document.getElementById("blog-filters-reset");
+      const blogFilterToggle = document.getElementById("blog-filter-toggle");
+      const blogFilterDropdownWrapper = document.getElementById("blog-filter-dropdown-wrapper");
+
+      if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => setActiveView("home"));
+      if (navHomeBtn) navHomeBtn.addEventListener("click", () => setActiveView("home"));
+      if (navProjectsBtn) navProjectsBtn.addEventListener("click", () => setActiveView("projects"));
+      if (navBlogsBtn) navBlogsBtn.addEventListener("click", () => setActiveView("blogs"));
+      if (backToBlogsBtn) backToBlogsBtn.addEventListener("click", () => setActiveView("blogs"));
+      if (floatingBackToBlogsBtn) floatingBackToBlogsBtn.addEventListener("click", () => setActiveView("blogs"));
+
+      if (floatingScrollTopBtn) {
+        floatingScrollTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       }
+
+      if (floatingResetFiltersBtn) {
+        floatingResetFiltersBtn.addEventListener("click", resetAllBlogFilters);
+      }
+
+      if (blogFilterToggle) {
+        blogFilterToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFilterPopover();
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (
+          blogFilterState.popoverOpen &&
+          blogFilterDropdownWrapper &&
+          !blogFilterDropdownWrapper.contains(e.target)
+        ) {
+          toggleFilterPopover(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && blogFilterState.popoverOpen) {
+          toggleFilterPopover(false);
+        }
+      });
+
+      if (blogSearchInput) {
+        blogSearchInput.addEventListener("input", () => {
+          blogFilterState.query = blogSearchInput.value;
+          renderBlogsList();
+        });
+      }
+
+      if (blogSearchClear && blogSearchInput) {
+        blogSearchClear.addEventListener("click", () => {
+          blogSearchInput.value = "";
+          blogFilterState.query = "";
+          renderBlogsList();
+          blogSearchInput.focus();
+        });
+      }
+
+      if (blogFiltersReset) {
+        blogFiltersReset.addEventListener("click", resetAllBlogFilters);
+      }
+
+      window.addEventListener("scroll", updateFloatingControls, { passive: true });
+      window.addEventListener("resize", updateFloatingControls, { passive: true });
 
       runHonseScan(4, true);
     } catch (err) {
-      // Fail gracefully without interrupting page rendering
+      // Ensure honsescan still runs or clears the gate if an unexpected setup error occurs
+      runHonseScan(4, true).catch(() => revealPageAfterSuccess());
     }
   </script>
 </body>
