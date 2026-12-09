@@ -91,14 +91,13 @@
   <!-- Top Header Bar with brand on left and Home / Projects / Blogs navigation -->
   <header class="w-full border-b border-white/10 bg-base00/90 backdrop-blur-sm sticky top-0 z-30">
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <button
+      <span
         id="brand-home-btn"
-        type="button"
-        class="text-sm sm:text-base font-bold tracking-tight text-base05 hover:text-accent transition-colors cursor-pointer"
+        class="text-sm sm:text-base font-bold tracking-tight text-base05 select-none"
         style="font-family: 'Lexend', 'Inter', sans-serif;"
       >
         notbingsa.cc
-      </button>
+      </span>
 
       <nav aria-label="Primary navigation" class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
         <button
@@ -725,72 +724,88 @@
       }
     ];
 
-    // Blog articles loaded dynamically from ./assets/blogs.json (with fallback to https://notbingsa.cc/assets/blogs.json)
-    const FALLBACK_BLOG_POSTS = [
-      {
-        id: 'how-notbingsa-works',
-        date: '7th December 2026',
-        title: 'How notbingsa.cc & honsescan work under the hood',
-        caption: 'a long deep dive into single-file architecture, proof-of-work, and zero-bloat design',
-        categories: ['notbingsa.cc', 'Dev', 'Security'],
-        content: [
-          'When putting together notbingsa.cc, the main goal was keeping everything absurdly fast, self-contained, and completely free of unnecessary backend servers or bloated frameworks. The entire site lives inside a single HTML document with zero build steps, zero external databases, and instant view switching.',
-          'Instead of routing through separate pages or triggering full browser reloads every time you click between Home, Projects, and Blogs, the top navigation simply toggles visibility across lightweight semantic sections. That means zero flash of unstyled content, instant state preservation, and smooth scrolling without losing your place.',
-          'Then there is honsescan—the little gate you see before entering the page. Most bot checks rely on third-party scripts that track your mouse movements, fingerprint your browser, or force you to click tiny squares of traffic lights. honsescan takes a completely different approach using pure client-side SHA-256 proof-of-work via the Web Crypto API.',
-          'Every time a fresh scan starts, the browser generates a cryptographically random seed and begins incrementing a nonce, hashing the combined string until it finds a digest starting with four leading zeroes. On a normal human device, finding roughly one in sixty-five thousand hashes takes only a fraction of a second.',
-          'To make sure the page never freezes or stutters while computing hashes, the loop measures elapsed execution time in small twelve-millisecond slices. Whenever a slice finishes, it yields control back to the browser event loop with a zero-millisecond timer so the horse animation keeps spinning smoothly at full framerate.',
-          'Once a valid nonce is found, the proof payload is stamped with a thirty-second expiration window and saved across four resilient layers: in-memory state, sessionStorage, window.name, and the browser Cache Storage API. If you refresh within thirty seconds, honsescan verifies the timestamp and skips the scan immediately.',
-          'Even the toast notification stack in the Projects tab follows the same minimal philosophy. Clicking the Go button appends a fresh notification at the bottom of a fixed flex container, naturally pushing older toasts upward while smoothly sliding the oldest one off the right edge once more than five stack up.',
-          'Keeping everything transparent, readable, and self-contained makes it effortless to tweak styles, add new blog entries right into the script array, and host the whole site anywhere static files can live.'
-        ]
-      },
-      {
-        id: 'welcome-to-notbingsa',
-        date: '7th December 2026',
-        title: 'Welcome to notbingsa.cc',
-        caption: 'first post on the site',
-        categories: ['notbingsa.cc', 'Updates'],
-        content: [
-          'Hey, welcome to notbingsa.cc! This is the first post on the site.',
-          'I wanted a clean, minimal spot on the internet to keep all my socials, links, projects, and random write-ups in one place without any unnecessary clutter.',
-          'You can swap this placeholder text out whenever you want by editing the content array inside assets/blogs.json.'
-        ]
-      }
-    ];
-
-    let BLOG_POSTS = [...FALLBACK_BLOG_POSTS];
+    // Blog articles loaded dynamically from ./assets/blogs/{id}.json (with fallback to https://notbingsa.cc/assets/blogs/{id}.json)
+    let BLOG_POSTS = [];
+    let blogLoadStatus = 'loading'; // 'loading' | 'loaded' | 'empty' | 'error'
 
     /**
-     * Loads blog posts from ./assets/blogs.json, falling back to https://notbingsa.cc/assets/blogs.json if unavailable,
-     * and notifies the user via toast whether local, online, or built-in fallback blogs are active.
+     * Sequentially fetches incrementing blog JSON files (1.json, 2.json, ...) from a given base directory
+     * until a missing file (non-OK response) is reached, returning them sorted from highest ID to lowest ID.
+     * Also tracks whether the directory/endpoint itself responded cleanly vs errored out.
+     * @param {string} baseUrl
+     * @returns {Promise<{ posts: object[], reachable: boolean }>}
      */
-    async function loadBlogPosts() {
-      const sources = [
-        { url: './assets/blogs.json', label: 'Found local blogs!' },
-        { url: 'https://notbingsa.cc/assets/blogs.json', label: 'Found online blogs as fallback.' }
-      ];
+    async function fetchSequentialBlogsFrom(baseUrl) {
+      const posts = [];
+      let currentId = 1;
+      let reachable = false;
+      const MAX_BLOG_SCAN = 500;
 
-      for (const source of sources) {
+      while (currentId <= MAX_BLOG_SCAN) {
         try {
-          const response = await fetch(source.url, { cache: 'no-cache' });
-          if (!response.ok) continue;
-
-          const data = await response.json();
-          const posts = Array.isArray(data) ? data : data?.posts;
-
-          if (Array.isArray(posts)) {
-            BLOG_POSTS = posts;
-            renderBlogCategoryFilters();
-            renderBlogsList();
-            showToast(source.label);
-            return;
+          const response = await fetch(`${baseUrl}/${currentId}.json`, { cache: 'no-cache' });
+          if (response.status === 404) {
+            // A clean 404 means the server/directory responded, we just hit the end of numbered posts
+            reachable = true;
+            break;
           }
+          if (!response.ok) break;
+
+          reachable = true;
+          const data = await response.json();
+          const postObj = Array.isArray(data) ? data[0] : data;
+          if (!postObj || typeof postObj !== 'object' || Array.isArray(postObj)) break;
+
+          posts.push({
+            ...postObj,
+            id: String(postObj.id ?? currentId),
+            _numericId: currentId
+          });
+          currentId++;
         } catch {
-          // Try the next source if this fetch fails
+          break;
         }
       }
 
-      showToast('Using built-in fallback blogs');
+      // Sort descending so highest ID (newest) is at the top and 1 is at the bottom
+      posts.sort((a, b) => b._numericId - a._numericId);
+      return { posts, reachable };
+    }
+
+    /**
+     * Loads blog posts sequentially from ./assets/blogs/{id}.json, falling back to
+     * https://notbingsa.cc/assets/blogs/{id}.json if unavailable, and notifies via toast.
+     */
+    async function loadBlogPosts() {
+      const sources = [
+        { baseUrl: './assets/blogs', label: 'Found local blogs!' },
+        { baseUrl: 'https://notbingsa.cc/assets/blogs', label: 'Found online blogs as fallback.' }
+      ];
+
+      let anyReachable = false;
+
+      for (const source of sources) {
+        const { posts, reachable } = await fetchSequentialBlogsFrom(source.baseUrl);
+        if (reachable) anyReachable = true;
+
+        if (posts.length > 0) {
+          BLOG_POSTS = posts;
+          blogLoadStatus = 'loaded';
+          renderBlogCategoryFilters();
+          renderBlogsList();
+          showToast(source.label);
+          return;
+        }
+      }
+
+      BLOG_POSTS = [];
+      blogLoadStatus = anyReachable ? 'empty' : 'error';
+      renderBlogCategoryFilters();
+      renderBlogsList();
+
+      if (blogLoadStatus === 'error') {
+        showToast('Error: Blogs not found');
+      }
     }
 
     const MAX_TOASTS = 5;
@@ -807,6 +822,167 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Sanitizes a link URL so only safe http/https/mailto/relative targets are allowed.
+     * @param {string} rawUrl
+     * @returns {string|null}
+     */
+    function sanitizeMarkdownUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return null;
+      if (
+        trimmed.startsWith('https://') ||
+        trimmed.startsWith('http://') ||
+        trimmed.startsWith('mailto:') ||
+        trimmed.startsWith('/') ||
+        trimmed.startsWith('./') ||
+        trimmed.startsWith('#')
+      ) {
+        return escapeText(trimmed);
+      }
+      return null;
+    }
+
+    /**
+     * Parses inline Markdown safely (escaped first): inline code, links, bold+italic, bold, italic, and strikethrough.
+     * @param {string} rawText
+     * @returns {string}
+     */
+    function parseInlineMarkdown(rawText) {
+      const tokens = [];
+      const stash = (html) => {
+        const idx = tokens.length;
+        tokens.push(html);
+        return `\u0000MD${idx}\u0000`;
+      };
+
+      let text = String(rawText || '');
+
+      // 1. Stash inline code spans (`code`) so their inner syntax isn't parsed as bold/italics/links
+      text = text.replace(/`([^`\n]+)`/g, (_, code) =>
+        stash(
+          `<code class="px-1.5 py-0.5 rounded-md bg-base01 border border-white/10 text-accent font-mono text-[0.85em]">${escapeText(
+            code
+          )}</code>`
+        )
+      );
+
+      // 2. Stash Markdown links [label](url)
+      text = text.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (full, label, url) => {
+        const safeHref = sanitizeMarkdownUrl(url);
+        if (!safeHref) return escapeText(full);
+        const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://');
+        const extraAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        // Allow bold/italic inside link text
+        const formattedLabel = formatEmphasis(escapeText(label));
+        return stash(
+          `<a href="${safeHref}"${extraAttrs} class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent hover:text-white transition-colors">${formattedLabel}</a>`
+        );
+      });
+
+      // 3. Escape remaining raw HTML characters
+      text = escapeText(text);
+
+      // 4. Apply bold, italic, and strikethrough formatting
+      text = formatEmphasis(text);
+
+      // 5. Restore stashed tokens
+      return text.replace(/\u0000MD(\d+)\u0000/g, (_, idx) => tokens[Number(idx)] || '');
+    }
+
+    /**
+     * Applies ***bold italic***, **bold**, *italic*, and ~~strikethrough~~ on already-escaped text.
+     * @param {string} escapedText
+     * @returns {string}
+     */
+    function formatEmphasis(escapedText) {
+      return escapedText
+        .replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong class="font-bold text-base05"><em>$1</em></strong>')
+        .replace(/___([^_\n]+)___/g, '<strong class="font-bold text-base05"><em>$1</em></strong>')
+        .replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-bold text-base05">$1</strong>')
+        .replace(/__([^_\n]+)__/g, '<strong class="font-bold text-base05">$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em class="italic">$2</em>')
+        .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, '$1<em class="italic">$2</em>')
+        .replace(/~~([^~\n]+)~~/g, '<del class="line-through text-base04">$1</del>');
+    }
+
+    /**
+     * Renders a blog content entry (string block with optional newlines, headings, lists, blockquotes, and inline Markdown)
+     * into safe HTML. Headings are capped cleanly below the main article title (text-2xl sm:text-4xl).
+     * @param {string} block
+     * @returns {string}
+     */
+    function renderMarkdownBlock(block) {
+      const lines = String(block || '').split(/\r?\n/);
+      const output = [];
+      let listItems = [];
+
+      const flushList = () => {
+        if (listItems.length > 0) {
+          output.push(
+            `<ul class="list-disc pl-5 space-y-1.5 text-base05/90">${listItems.join('')}</ul>`
+          );
+          listItems = [];
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushList();
+          continue;
+        }
+
+        // Headings (# through ####) sized cleanly smaller than the article title (text-2xl sm:text-4xl)
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+          flushList();
+          const level = headingMatch[1].length;
+          const content = parseInlineMarkdown(headingMatch[2]);
+          if (level === 1) {
+            output.push(
+              `<h2 class="text-lg sm:text-xl font-bold tracking-tight text-base05 pt-2" style="font-family: 'Lexend', 'Inter', sans-serif;">${content}</h2>`
+            );
+          } else if (level === 2) {
+            output.push(
+              `<h3 class="text-base sm:text-lg font-bold tracking-tight text-base05 pt-1.5" style="font-family: 'Lexend', 'Inter', sans-serif;">${content}</h3>`
+            );
+          } else {
+            output.push(
+              `<h4 class="text-sm sm:text-base font-semibold text-base05 pt-1">${content}</h4>`
+            );
+          }
+          continue;
+        }
+
+        // Unordered list items (- or *)
+        const listMatch = trimmed.match(/^[-*]\s+(.+)$/);
+        if (listMatch) {
+          listItems.push(`<li>${parseInlineMarkdown(listMatch[1])}</li>`);
+          continue;
+        }
+
+        flushList();
+
+        // Blockquotes (> quote)
+        const quoteMatch = trimmed.match(/^>\s+(.+)$/);
+        if (quoteMatch) {
+          output.push(
+            `<blockquote class="border-l-2 border-accent/60 pl-3.5 py-0.5 text-base04 italic">${parseInlineMarkdown(
+              quoteMatch[1]
+            )}</blockquote>`
+          );
+          continue;
+        }
+
+        // Standard paragraph
+        output.push(`<p>${parseInlineMarkdown(trimmed)}</p>`);
+      }
+
+      flushList();
+      return output.join('');
     }
 
     /**
@@ -1096,9 +1272,20 @@
       });
 
       if (filteredPosts.length === 0) {
+        let emptyMessage = 'No blogs matched your search or selected categories.';
+        if (BLOG_POSTS.length === 0) {
+          if (blogLoadStatus === 'loading') {
+            emptyMessage = 'Loading blogs...';
+          } else if (blogLoadStatus === 'error') {
+            emptyMessage = 'Error: Blogs not found';
+          } else {
+            emptyMessage = 'No blogs.';
+          }
+        }
+
         list.innerHTML = `
           <div class="rounded-xl bg-base01/60 border border-white/10 p-6 text-center">
-            <p class="text-sm text-base04">No blogs matched your search or selected categories.</p>
+            <p class="text-sm text-base04">${escapeText(emptyMessage)}</p>
           </div>
         `;
         return;
@@ -1191,7 +1378,7 @@
     }
 
     /**
-     * Opens an individual blog post in the article reader view.
+     * Opens an individual blog post in the article reader view with Markdown rendering.
      * @param {string} postId
      */
     function openBlogArticle(postId) {
@@ -1211,9 +1398,8 @@
         badgesEl.innerHTML = renderCategoryBadges(post.categories || []);
       }
       if (bodyEl) {
-        bodyEl.innerHTML = post.content
-          .map((paragraph) => `<p>${escapeText(paragraph)}</p>`)
-          .join('');
+        const blocks = Array.isArray(post.content) ? post.content : [post.content];
+        bodyEl.innerHTML = blocks.map((block) => renderMarkdownBlock(block)).join('');
       }
 
       setActiveView('blog-article');
@@ -1284,7 +1470,6 @@
       const blogFilterToggle = document.getElementById("blog-filter-toggle");
       const blogFilterDropdownWrapper = document.getElementById("blog-filter-dropdown-wrapper");
 
-      if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => setActiveView("home"));
       if (navHomeBtn) navHomeBtn.addEventListener("click", () => setActiveView("home"));
       if (navProjectsBtn) navProjectsBtn.addEventListener("click", () => setActiveView("projects"));
       if (navBlogsBtn) navBlogsBtn.addEventListener("click", () => setActiveView("blogs"));
