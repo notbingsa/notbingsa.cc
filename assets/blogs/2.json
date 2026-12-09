@@ -1,7 +1,17 @@
 {
-  "date": "8th December 2026",
-  "title": "Organising my blogs",
-  "caption": "A little list/guide for me, myself, and you to organise your blogs.",
-  "categories": ["Blogs", "WIP"],
-  "content": ["Work In Progress"]
+  "date": "9th December 2026",
+  "title": "Blogs v2!",
+  "caption": "The newer (and better) blog system is finally out!",
+  "categories": [
+    "Blogs",
+    "Updates",
+    "notbingsa.cc"
+  ],
+  "content": [
+    "Blogs v2 has finally released! This is a new upgrade to the pre-existing Blogs, where I could make like posts and stuff. The main (and only) addition? **Markdown**. I can **bolden**, *italisise*, ***bolden and italisise*** and ~~strikethrough~~ (for dramatic effect). Theres *plenty* of others, like hyperlink, images, bullet points, tables and many, many others. It's **extremely** helpful to alleviate issues and tones (like emphasis) For example:",
+    "Person 1: Hi! I'm watching this video.\nPerson 2: What video?\nPerson 1: Never Gonna Give You Up by Rick Astley.\nPerson 2: Ok, let me search it up...\nPerson 2: I found it, it looks nice",
+    "can turn into:",
+    "Person 1: Hi! I'm watching [this video](https://www.youtube.com/watch?v=dQw4w9WgXcQ).\nPerson 2: Ooh, it looks nice!",
+    "It shortens things and makes life easier, for you and me."
+  ]
 }
