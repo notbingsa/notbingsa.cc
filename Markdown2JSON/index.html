@@ -3,19 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Blog Markdown Studio</title>
-    <!-- Tailwind CSS -->
+    <title>Markdown2JSON</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Marked.js for comprehensive Markdown parsing (GFM, tables, task lists, etc.) -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <!-- DOMPurify for safe HTML rendering -->
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
-    <!-- Highlight.js for code block syntax highlighting in preview -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans (matches the heavy geometric title look) & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -32,13 +26,13 @@
                     },
                     colors: {
                         blog: {
-                            bg: '#0d0e12',       // Exact dark canvas from screenshot
-                            surface: '#14161c',  // Slightly elevated panels
-                            border: '#242731',   // Subtle dividers and badge borders
-                            badge: '#181a20',    // Category pill background
-                            accent: '#5882fa',   // Blue calendar icon accent
-                            text: '#e8eaed',     // Crisp off-white body/heading
-                            muted: '#8b92a5'     // Caption and date muted grey
+                            bg: '#0d0e12',
+                            surface: '#14161c',
+                            border: '#242731',
+                            badge: '#181a20',
+                            accent: '#5882fa',
+                            text: '#e8eaed',
+                            muted: '#8b92a5'
                         }
                     }
                 }
@@ -47,7 +41,6 @@
     </script>
 
     <style>
-        /* Custom Scrollbars */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -63,7 +56,6 @@
             background: #343948;
         }
 
-        /* Rendered Markdown Typography matching the user's dark theme */
         .markdown-body {
             color: #e8eaed;
             font-size: 1.0625rem;
@@ -189,19 +181,16 @@
 </head>
 <body class="bg-blog-bg text-blog-text font-sans antialiased h-screen flex flex-col overflow-hidden selection:bg-blog-accent/30 selection:text-white">
 
-    <!-- Top Navigation / Action Bar -->
     <header class="h-14 border-b border-blog-border bg-blog-surface/90 backdrop-blur px-4 flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center">
             <h1 class="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-none">Markdown2JSON</h1>
         </div>
 
-        <!-- Mobile View Switcher -->
         <div class="flex lg:hidden bg-blog-bg p-1 rounded-lg border border-blog-border">
             <button id="tab-write" onclick="setMobileView('write')" class="px-3 py-1 rounded-md text-xs font-medium bg-blog-surface text-white transition">Write</button>
             <button id="tab-preview" onclick="setMobileView('preview')" class="px-3 py-1 rounded-md text-xs font-medium text-blog-muted hover:text-white transition">Preview</button>
         </div>
 
-        <!-- Action Buttons -->
         <div class="flex items-center gap-2">
             <button onclick="resetToExample()" title="Reset to sample blog" class="p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium text-blog-muted hover:text-white hover:bg-white/5 border border-transparent hover:border-blog-border transition flex items-center gap-1.5">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
@@ -222,13 +211,10 @@
         </div>
     </header>
 
-    <!-- Main Split Workspace -->
     <main class="flex-1 flex overflow-hidden relative">
 
-        <!-- LEFT PANE: Metadata & Markdown Editor -->
         <section id="pane-write" class="w-full lg:w-1/2 flex flex-col border-r border-blog-border bg-blog-bg h-full overflow-hidden">
             
-            <!-- Collapsible Frontmatter / JSON Metadata Panel -->
             <div class="border-b border-blog-border bg-blog-surface/50 shrink-0">
                 <button onclick="toggleMetadata()" class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-blog-muted hover:text-white transition">
                     <span class="flex items-center gap-2">
@@ -239,21 +225,18 @@
                 </button>
 
                 <div id="metadata-fields" class="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- Title -->
                     <div class="sm:col-span-2">
                         <label class="block text-[11px] font-medium text-blog-muted mb-1">Title</label>
                         <input id="input-title" type="text" placeholder="e.g. Organising my blogs"
                             class="w-full bg-blog-bg border border-blog-border rounded-lg px-3 py-1.5 text-sm text-white placeholder-blog-muted/50 focus:outline-none focus:border-blog-accent transition">
                     </div>
 
-                    <!-- Caption -->
                     <div class="sm:col-span-2">
                         <label class="block text-[11px] font-medium text-blog-muted mb-1">Caption</label>
                         <input id="input-caption" type="text" placeholder="A short italicized subtitle..."
                             class="w-full bg-blog-bg border border-blog-border rounded-lg px-3 py-1.5 text-sm text-white placeholder-blog-muted/50 focus:outline-none focus:border-blog-accent transition">
                     </div>
 
-                    <!-- Date -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="text-[11px] font-medium text-blog-muted">Date</label>
@@ -263,7 +246,6 @@
                             class="w-full bg-blog-bg border border-blog-border rounded-lg px-3 py-1.5 text-sm text-white placeholder-blog-muted/50 focus:outline-none focus:border-blog-accent transition">
                     </div>
 
-                    <!-- Categories (Tag Input) -->
                     <div>
                         <label class="block text-[11px] font-medium text-blog-muted mb-1">Categories <span class="text-[10px] opacity-70">(Press Enter)</span></label>
                         <div id="category-box" onclick="document.getElementById('input-category').focus()"
@@ -276,7 +258,6 @@
                 </div>
             </div>
 
-            <!-- Markdown Formatting Toolbar -->
             <div class="px-3 py-1.5 border-b border-blog-border bg-blog-surface flex items-center gap-1 overflow-x-auto shrink-0">
                 <button onclick="insertMarkdown('**', '**')" title="Bold (Ctrl+B)" class="p-1.5 rounded hover:bg-white/10 text-blog-muted hover:text-white transition"><i data-lucide="bold" class="w-3.5 h-3.5"></i></button>
                 <button onclick="insertMarkdown('*', '*')" title="Italic (Ctrl+I)" class="p-1.5 rounded hover:bg-white/10 text-blog-muted hover:text-white transition"><i data-lucide="italic" class="w-3.5 h-3.5"></i></button>
@@ -300,13 +281,11 @@
                 <button onclick="insertMarkdown('\n---\n', '')" title="Horizontal Rule" class="p-1.5 rounded hover:bg-white/10 text-blog-muted hover:text-white transition"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
             </div>
 
-            <!-- Markdown Textarea -->
             <div class="flex-1 relative flex flex-col overflow-hidden">
                 <textarea id="markdown-editor" spellcheck="true"
                     placeholder="Write your blog content in Markdown here...&#10;&#10;Each paragraph separated by a blank line becomes an entry in your JSON 'content' array!"
                     class="w-full h-full bg-blog-bg text-blog-text font-mono text-sm leading-relaxed p-5 resize-none focus:outline-none"></textarea>
                 
-                <!-- Editor Footer Status Bar -->
                 <div class="h-7 px-4 border-t border-blog-border bg-blog-surface/60 flex items-center justify-between text-[11px] text-blog-muted shrink-0">
                     <div class="flex items-center gap-3">
                         <span id="stat-blocks">0 JSON blocks</span>
@@ -318,9 +297,7 @@
             </div>
         </section>
 
-        <!-- RIGHT PANE: Live Interactive Website Preview -->
         <section id="pane-preview" class="hidden lg:flex w-full lg:w-1/2 flex-col bg-blog-bg h-full overflow-hidden">
-            <!-- Preview Header Bar -->
             <div class="h-9 px-4 border-b border-blog-border bg-blog-surface/40 flex items-center justify-between shrink-0">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-blog-muted flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -329,29 +306,23 @@
                 <span class="text-[11px] text-blog-muted">Links open in new tab</span>
             </div>
 
-            <!-- Scrollable Blog Canvas (Styled directly after your screenshot) -->
             <div class="flex-1 overflow-y-auto px-6 sm:px-12 py-10">
                 <article class="max-w-3xl mx-auto">
                     
-                    <!-- Blog Title -->
                     <h1 id="preview-title" class="font-display font-extrabold text-3xl sm:text-[42px] text-[#f2f4f8] tracking-tight leading-[1.15] mb-3">
                         Organising my blogs
                     </h1>
 
-                    <!-- Blog Caption -->
                     <p id="preview-caption" class="italic text-[#8b92a5] text-base sm:text-[17px] leading-relaxed mb-5">
                         A little list/guide for me, myself, and you to organise your blogs.
                     </p>
 
-                    <!-- Metadata Row: Date on Left, Category Pills on Right -->
                     <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#242731] mb-8">
-                        <!-- Date with Blue Calendar Icon -->
                         <div class="flex items-center gap-2 text-[#8b92a5] text-sm font-medium">
                             <i data-lucide="calendar" class="w-4 h-4 text-[#5882fa]"></i>
                             <span id="preview-date">8th December 2026</span>
                         </div>
 
-                        <!-- Category Badges -->
                         <div id="preview-categories" class="flex flex-wrap items-center gap-2">
                             <span class="px-3 py-1 rounded-md bg-[#16181f] border border-[#2a2e39] text-[#a0a7b8] text-xs font-medium">
                                 Blogs
@@ -359,9 +330,7 @@
                         </div>
                     </div>
 
-                    <!-- Rendered Markdown Body -->
                     <div id="preview-content" class="markdown-body">
-                        <!-- Rendered HTML goes here -->
                     </div>
 
                 </article>
@@ -370,11 +339,9 @@
 
     </main>
 
-    <!-- EXPORT / IMPORT MODAL -->
     <div id="json-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-blog-surface border border-blog-border rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             
-            <!-- Modal Header -->
             <div class="px-5 py-4 border-b border-blog-border flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-blog-accent/15 text-blog-accent flex items-center justify-center">
@@ -390,7 +357,6 @@
                 </button>
             </div>
 
-            <!-- Export Options Bar (Only visible on Export) -->
             <div id="export-options" class="px-5 py-2.5 bg-blog-bg/60 border-b border-blog-border flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="text-blog-muted font-medium">Content Array Splitting:</span>
                 <div class="flex items-center gap-3">
@@ -405,22 +371,18 @@
                 </div>
             </div>
 
-            <!-- Modal Body (Textarea) -->
             <div class="p-5 flex-1 flex flex-col overflow-hidden">
                 <textarea id="modal-json-textarea" spellcheck="false"
                     placeholder='Paste your blog JSON here, e.g.&#10;{&#10;  "date": "8th December 2026",&#10;  "title": "My Post",&#10;  "caption": "...",&#10;  "categories": ["Blogs"],&#10;  "content": ["Paragraph 1", "Paragraph 2"]&#10;}'
                     class="w-full flex-1 min-h-[280px] bg-blog-bg border border-blog-border rounded-xl p-4 font-mono text-xs sm:text-sm text-emerald-300 focus:outline-none focus:border-blog-accent resize-none leading-relaxed"></textarea>
                 
-                <!-- Validation Error Banner -->
                 <div id="import-error" class="hidden mt-3 px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
                     <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
                     <span id="import-error-text">Invalid JSON format.</span>
                 </div>
             </div>
 
-            <!-- Modal Footer -->
             <div class="px-5 py-3.5 border-t border-blog-border bg-blog-bg/40 flex flex-wrap items-center justify-between gap-2">
-                <!-- Left side: File Upload (Import mode) or Download (Export mode) -->
                 <div>
                     <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" onchange="handleFileUpload(event)">
                     <button id="btn-upload-file" onclick="document.getElementById('json-file-input').click()" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-blog-surface hover:bg-white/5 text-blog-text border border-blog-border transition items-center gap-1.5">
@@ -433,7 +395,6 @@
                     </button>
                 </div>
 
-                <!-- Right side: Primary Action -->
                 <div class="flex items-center gap-2">
                     <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-blog-muted hover:text-white transition">
                         Cancel
@@ -451,7 +412,6 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none">
         <div class="bg-blog-surface border border-blog-border text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-medium">
             <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -460,7 +420,6 @@
     </div>
 
     <script>
-        // --- 1. DEFAULT EXAMPLE DATA (Matches your prompt & screenshot) ---
         const DEFAULT_BLOG = {
             date: "8th December 2026",
             title: "Organising my blogs",
@@ -473,7 +432,6 @@
             ]
         };
 
-        // Application State
         let state = {
             date: "",
             title: "",
@@ -484,12 +442,9 @@
 
         let metadataExpanded = true;
 
-        // --- 2. INITIALIZATION & MARKED CONFIG ---
         document.addEventListener("DOMContentLoaded", () => {
-            // Configure Marked for full GitHub Flavored Markdown + syntax highlighting
             const renderer = new marked.Renderer();
             
-            // Ensure all links in preview are clickable and open cleanly in a new tab
             renderer.link = function({ href, title, text }) {
                 const safeHref = href || '#';
                 const titleAttr = title ? ` title="${title}"` : '';
@@ -510,7 +465,6 @@
                 }
             });
 
-            // Load from localStorage if available, otherwise load default sample
             const saved = localStorage.getItem("json_blog_studio_draft");
             if (saved) {
                 try {
@@ -523,7 +477,6 @@
                 loadFromJsonObject(DEFAULT_BLOG);
             }
 
-            // Attach input listeners
             document.getElementById("input-title").addEventListener("input", (e) => {
                 state.title = e.target.value;
                 updatePreview();
@@ -545,11 +498,10 @@
                 updatePreview();
             });
 
-            // Keyboard shortcuts inside Markdown editor (Tab, Ctrl+B, Ctrl+I)
             editor.addEventListener("keydown", (e) => {
                 if (e.key === "Tab") {
                     e.preventDefault();
-                    insertMarkdown("  ", "");
+                    insertMarkdown("    ", "");
                 } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
                     e.preventDefault();
                     insertMarkdown("**", "**");
@@ -559,7 +511,6 @@
                 }
             });
 
-            // Category tag input handling
             const catInput = document.getElementById("input-category");
             catInput.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === ",") {
@@ -581,33 +532,31 @@
             lucide.createIcons();
         });
 
-        // --- 3. STATE & RENDERING LOGIC ---
-        function loadFromJsonObject(obj) {
-            state.date = obj.date || "";
-            state.title = obj.title || "";
-            state.caption = obj.caption || "";
-            state.categories = Array.isArray(obj.categories) ? [...obj.categories] : [];
-            
-            // Join the JSON content array into clean Markdown paragraphs
-            if (Array.isArray(obj.content)) {
-                state.markdown = obj.content.join("\n\n");
-            } else if (typeof obj.content === "string") {
-                state.markdown = obj.content;
-            } else {
-                state.markdown = "";
-            }
-
-            syncInputsFromState();
+        function loadFromJsonObject(jsonObj) {
+            state = {
+                date: jsonObj.date || "",
+                title: jsonObj.title || "",
+                caption: jsonObj.caption || "",
+                categories: Array.isArray(jsonObj.categories) ? [...jsonObj.categories] : [],
+                markdown: Array.isArray(jsonObj.content) ? jsonObj.content.join("\n\n") : (jsonObj.content || "")
+            };
+            syncInputsWithState();
             updatePreview();
         }
 
         function loadState(savedState) {
-            state = { ...state, ...savedState };
-            syncInputsFromState();
+            state = {
+                date: savedState.date || "",
+                title: savedState.title || "",
+                caption: savedState.caption || "",
+                categories: Array.isArray(savedState.categories) ? [...savedState.categories] : [],
+                markdown: savedState.markdown || ""
+            };
+            syncInputsWithState();
             updatePreview();
         }
 
-        function syncInputsFromState() {
+        function syncInputsWithState() {
             document.getElementById("input-title").value = state.title;
             document.getElementById("input-caption").value = state.caption;
             document.getElementById("input-date").value = state.date;
@@ -620,12 +569,10 @@
             container.innerHTML = "";
             state.categories.forEach((cat, idx) => {
                 const pill = document.createElement("span");
-                pill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blog-surface border border-blog-border text-xs text-blog-text";
+                pill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blog-badge border border-blog-border text-xs text-blog-text";
                 pill.innerHTML = `
                     <span>${escapeHtml(cat)}</span>
-                    <button type="button" onclick="removeCategory(${idx})" class="text-blog-muted hover:text-red-400 focus:outline-none">
-                        &times;
-                    </button>
+                    <button type="button" onclick="removeCategory(${idx})" class="text-blog-muted hover:text-red-400 focus:outline-none">×</button>
                 `;
                 container.appendChild(pill);
             });
@@ -638,127 +585,96 @@
         }
 
         function updatePreview() {
-            // Update Title, Caption, Date
-            const titleEl = document.getElementById("preview-title");
-            titleEl.textContent = state.title.trim() || "Untitled Blog Post";
-            titleEl.classList.toggle("opacity-40", !state.title.trim());
+            document.getElementById("preview-title").textContent = state.title || "Untitled Blog Post";
 
             const captionEl = document.getElementById("preview-caption");
             if (state.caption.trim()) {
                 captionEl.textContent = state.caption;
                 captionEl.classList.remove("hidden");
             } else {
+                captionEl.textContent = "";
                 captionEl.classList.add("hidden");
             }
 
-            document.getElementById("preview-date").textContent = state.date.trim() || "No date set";
+            document.getElementById("preview-date").textContent = state.date || "No date";
 
-            // Update Category Badges (matching screenshot style)
             const catContainer = document.getElementById("preview-categories");
             catContainer.innerHTML = "";
-            if (state.categories.length === 0) {
-                catContainer.innerHTML = `<span class="text-xs text-blog-muted/50 italic">No categories</span>`;
-            } else {
-                state.categories.forEach(cat => {
-                    const badge = document.createElement("span");
-                    badge.className = "px-3 py-1 rounded-md bg-[#16181f] border border-[#2a2e39] text-[#a0a7b8] text-xs font-medium";
-                    badge.textContent = cat;
-                    catContainer.appendChild(badge);
-                });
-            }
+            state.categories.forEach(cat => {
+                const badge = document.createElement("span");
+                badge.className = "px-3 py-1 rounded-md bg-[#16181f] border border-[#2a2e39] text-[#a0a7b8] text-xs font-medium";
+                badge.textContent = cat;
+                catContainer.appendChild(badge);
+            });
 
-            // Render Markdown safely via Marked + DOMPurify
-            const previewBody = document.getElementById("preview-content");
-            if (!state.markdown.trim()) {
-                previewBody.innerHTML = `<p class="text-blog-muted/50 italic">Start typing Markdown on the left to see your live blog preview...</p>`;
-            } else {
-                const rawHtml = marked.parse(state.markdown);
-                const cleanHtml = DOMPurify.sanitize(rawHtml, {
-                    ADD_ATTR: ['target', 'rel']
-                });
-                previewBody.innerHTML = cleanHtml;
-                
-                // Highlight any code blocks
-                previewBody.querySelectorAll('pre code').forEach((block) => {
-                    hljs.highlightElement(block);
-                });
-            }
+            const rawHtml = marked.parse(state.markdown || "");
+            const cleanHtml = DOMPurify.sanitize(rawHtml, {
+                ADD_ATTR: ['target', 'rel']
+            });
 
-            // Update Footer Stats
-            const blocks = getContentArray("paragraphs");
-            const words = state.markdown.trim() ? state.markdown.trim().split(/\s+/).length : 0;
-            document.getElementById("stat-blocks").textContent = `${blocks.length} JSON block${blocks.length === 1 ? '' : 's'}`;
-            document.getElementById("stat-words").textContent = `${words} word${words === 1 ? '' : 's'}`;
+            const contentEl = document.getElementById("preview-content");
+            contentEl.innerHTML = cleanHtml;
 
-            // Persist draft locally
+            contentEl.querySelectorAll("pre code").forEach((block) => {
+                hljs.highlightElement(block);
+            });
+
+            contentEl.querySelectorAll("a").forEach((a) => {
+                a.setAttribute("target", "_blank");
+                a.setAttribute("rel", "noopener noreferrer");
+            });
+
+            updateStats();
             localStorage.setItem("json_blog_studio_draft", JSON.stringify(state));
         }
 
-        // --- 4. SMART JSON ARRAY SPLITTING ---
-        // Safely splits Markdown into an array of strings without breaking multi-line code blocks!
+        function updateStats() {
+            const blocks = getContentArray("paragraphs").length;
+            const words = state.markdown.trim()
+                ? state.markdown.trim().split(/\s+/).length
+                : 0;
+            document.getElementById("stat-blocks").textContent = `${blocks} JSON ${blocks === 1 ? "block" : "blocks"}`;
+            document.getElementById("stat-words").textContent = `${words} ${words === 1 ? "word" : "words"}`;
+        }
+
         function getContentArray(mode = "paragraphs") {
-            const text = state.markdown;
+            const text = state.markdown || "";
             if (!text.trim()) return [];
 
             if (mode === "lines") {
-                return text.split(/\r?\n/).filter(line => line.trim() !== "");
+                return text
+                    .split(/\r?\n/)
+                    .map(line => line.trimEnd())
+                    .filter(line => line.trim().length > 0);
             }
 
-            // Split by blank lines (\n\n), while preserving fenced code blocks (``` ... ```) intact
-            const blocks = [];
-            const lines = text.split(/\r?\n/);
-            let currentBlock = [];
-            let inCodeFence = false;
-
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                if (line.trim().startsWith("```")) {
-                    inCodeFence = !inCodeFence;
-                }
-
-                if (!inCodeFence && line.trim() === "") {
-                    if (currentBlock.length > 0) {
-                        blocks.push(currentBlock.join("\n"));
-                        currentBlock = [];
-                    }
-                } else {
-                    currentBlock.push(line);
-                }
-            }
-
-            if (currentBlock.length > 0) {
-                blocks.push(currentBlock.join("\n"));
-            }
-
-            return blocks;
+            return text
+                .split(/\r?\n\s*\r?\n/)
+                .map(block => block.trim())
+                .filter(block => block.length > 0);
         }
 
-        function buildExportJsonString() {
-            const modeEl = document.querySelector('input[name="split-mode"]:checked');
-            const mode = modeEl ? modeEl.value : "paragraphs";
-
-            const outputObj = {
-                date: state.date.trim(),
-                title: state.title.trim(),
-                caption: state.caption.trim(),
-                categories: state.categories,
+        function buildJsonObject(mode = "paragraphs") {
+            return {
+                date: state.date,
+                title: state.title,
+                caption: state.caption,
+                categories: [...state.categories],
                 content: getContentArray(mode)
             };
-
-            return JSON.stringify(outputObj, null, 2);
         }
 
-        // --- 5. MARKDOWN TOOLBAR HELPERS ---
-        function insertMarkdown(before, after) {
+        function insertMarkdown(prefix, suffix) {
             const textarea = document.getElementById("markdown-editor");
             const start = textarea.selectionStart;
             const end = textarea.selectionEnd;
             const selected = textarea.value.substring(start, end);
-            const replacement = before + (selected || "text") + after;
+            const replacement = prefix + selected + suffix;
 
             textarea.setRangeText(replacement, start, end, "select");
             if (!selected) {
-                textarea.setSelectionRange(start + before.length, start + before.length + 4);
+                const cursorPos = start + prefix.length;
+                textarea.setSelectionRange(cursorPos, cursorPos);
             }
             textarea.focus();
             state.markdown = textarea.value;
@@ -768,161 +684,28 @@
         function insertLinePrefix(prefix) {
             const textarea = document.getElementById("markdown-editor");
             const start = textarea.selectionStart;
-            const val = textarea.value;
-            const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+            const value = textarea.value;
 
-            textarea.setRangeText(prefix, lineStart, lineStart, "end");
+            const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+            const lineEnd = value.indexOf("\n", start);
+            const actualEnd = lineEnd === -1 ? value.length : lineEnd;
+
+            const currentLine = value.substring(lineStart, actualEnd);
+            const newLine = currentLine.startsWith(prefix)
+                ? currentLine.slice(prefix.length)
+                : prefix + currentLine;
+
+            textarea.setRangeText(newLine, lineStart, actualEnd, "end");
             textarea.focus();
             state.markdown = textarea.value;
             updatePreview();
         }
 
         function insertTable() {
-            const tableTemplate = `\n| Column 1 | Column 2 | Column 3 |\n| :--- | :---: | ---: |\n| Row 1 | Data | Value |\n| Row 2 | Data | Value |\n`;
-            const textarea = document.getElementById("markdown-editor");
-            const pos = textarea.selectionStart;
-            textarea.setRangeText(tableTemplate, pos, pos, "end");
-            textarea.focus();
-            state.markdown = textarea.value;
-            updatePreview();
+            const tableTemplate = "\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell 1 | Cell 2 | Cell 3 |\n";
+            insertMarkdown(tableTemplate, "");
         }
 
-        // --- 6. EXPORT / IMPORT MODAL LOGIC ---
-        function openModal(mode) {
-            const modal = document.getElementById("json-modal");
-            const title = document.getElementById("modal-title");
-            const subtitle = document.getElementById("modal-subtitle");
-            const textarea = document.getElementById("modal-json-textarea");
-            const exportOpts = document.getElementById("export-options");
-            const errorBanner = document.getElementById("import-error");
-
-            const btnUpload = document.getElementById("btn-upload-file");
-            const btnDownload = document.getElementById("btn-download-file");
-            const btnCopy = document.getElementById("btn-copy-json");
-            const btnApply = document.getElementById("btn-apply-import");
-
-            errorBanner.classList.add("hidden");
-
-            if (mode === "export") {
-                title.textContent = "Export Blog JSON";
-                subtitle.textContent = "Formatted to match your exact website JSON schema";
-                exportOpts.classList.remove("hidden");
-                textarea.readOnly = true;
-                textarea.value = buildExportJsonString();
-
-                btnUpload.classList.add("hidden");
-                btnUpload.classList.remove("flex");
-                btnDownload.classList.remove("hidden");
-                btnDownload.classList.add("flex");
-
-                btnCopy.classList.remove("hidden");
-                btnCopy.classList.add("flex");
-                btnApply.classList.add("hidden");
-                btnApply.classList.remove("flex");
-            } else {
-                title.textContent = "Import Blog JSON";
-                subtitle.textContent = "Paste existing JSON or load a .json file to edit in Markdown";
-                exportOpts.classList.add("hidden");
-                textarea.readOnly = false;
-                textarea.value = "";
-
-                btnUpload.classList.remove("hidden");
-                btnUpload.classList.add("flex");
-                btnDownload.classList.add("hidden");
-                btnDownload.classList.remove("flex");
-
-                btnCopy.classList.add("hidden");
-                btnCopy.classList.remove("flex");
-                btnApply.classList.remove("hidden");
-                btnApply.classList.add("flex");
-            }
-
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            if (mode === "import") textarea.focus();
-            lucide.createIcons();
-        }
-
-        function closeModal() {
-            const modal = document.getElementById("json-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function refreshExportJson() {
-            document.getElementById("modal-json-textarea").value = buildExportJsonString();
-        }
-
-        function copyJsonToClipboard() {
-            const textarea = document.getElementById("modal-json-textarea");
-            textarea.select();
-            textarea.setSelectionRange(0, 99999);
-            try {
-                document.execCommand("copy");
-                showToast("JSON copied to clipboard!");
-            } catch (err) {
-                showToast("Failed to copy. Select and press Ctrl+C.");
-            }
-        }
-
-        function downloadJsonFile() {
-            const jsonStr = buildExportJsonString();
-            const slug = (state.title || "blog-post")
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, "");
-            const blob = new Blob([jsonStr], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${slug || "blog-post"}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast(`Downloaded ${slug || "blog-post"}.json`);
-        }
-
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById("modal-json-textarea").value = e.target.result;
-                applyImportedJson();
-            };
-            reader.readAsText(file);
-            event.target.value = "";
-        }
-
-        function applyImportedJson() {
-            const raw = document.getElementById("modal-json-textarea").value.trim();
-            const errorBanner = document.getElementById("import-error");
-            const errorText = document.getElementById("import-error-text");
-
-            if (!raw) {
-                errorText.textContent = "Please paste a JSON object first.";
-                errorBanner.classList.remove("hidden");
-                return;
-            }
-
-            try {
-                const parsed = JSON.parse(raw);
-                // Support importing either a single blog object or the first item of an array
-                const blogObj = Array.isArray(parsed) ? parsed[0] : parsed;
-
-                if (!blogObj || typeof blogObj !== "object") {
-                    throw new Error("JSON must be an object containing title, date, categories, and content.");
-                }
-
-                loadFromJsonObject(blogObj);
-                closeModal();
-                showToast("Blog JSON imported successfully!");
-            } catch (err) {
-                errorText.textContent = "Invalid JSON: " + err.message;
-                errorBanner.classList.remove("hidden");
-            }
-        }
-
-        // --- 7. UTILITY FUNCTIONS ---
         function setTodayDate() {
             const now = new Date();
             const day = now.getDate();
@@ -931,36 +714,24 @@
                          : (day % 10 === 3 && day !== 13) ? "rd" : "th";
             const month = now.toLocaleString("en-GB", { month: "long" });
             const year = now.getFullYear();
+
             state.date = `${day}${suffix} ${month} ${year}`;
             document.getElementById("input-date").value = state.date;
             updatePreview();
-        }
-
-        function resetToExample() {
-            loadFromJsonObject(DEFAULT_BLOG);
-            showToast("Loaded sample blog post");
-        }
-
-        function clearAll() {
-            state = {
-                date: "",
-                title: "",
-                caption: "",
-                categories: ["Blogs"],
-                markdown: ""
-            };
-            setTodayDate();
-            syncInputsFromState();
-            updatePreview();
-            showToast("Started a fresh post");
+            showToast("Date set to today");
         }
 
         function toggleMetadata() {
             metadataExpanded = !metadataExpanded;
             const fields = document.getElementById("metadata-fields");
             const chevron = document.getElementById("meta-chevron");
-            fields.classList.toggle("hidden", !metadataExpanded);
-            chevron.style.transform = metadataExpanded ? "rotate(0deg)" : "rotate(180deg)";
+            if (metadataExpanded) {
+                fields.classList.remove("hidden");
+                chevron.style.transform = "rotate(0deg)";
+            } else {
+                fields.classList.add("hidden");
+                chevron.style.transform = "rotate(180deg)";
+            }
         }
 
         function setMobileView(view) {
@@ -975,45 +746,182 @@
                 previewPane.classList.add("hidden");
                 previewPane.classList.remove("flex");
 
-                tabWrite.classList.add("bg-blog-surface", "text-white");
-                tabWrite.classList.remove("text-blog-muted");
-                tabPreview.classList.remove("bg-blog-surface", "text-white");
-                tabPreview.classList.add("text-blog-muted");
+                tabWrite.className = "px-3 py-1 rounded-md text-xs font-medium bg-blog-surface text-white transition";
+                tabPreview.className = "px-3 py-1 rounded-md text-xs font-medium text-blog-muted hover:text-white transition";
             } else {
                 previewPane.classList.remove("hidden");
                 previewPane.classList.add("flex");
                 writePane.classList.add("hidden");
                 writePane.classList.remove("flex");
 
-                tabPreview.classList.add("bg-blog-surface", "text-white");
-                tabPreview.classList.remove("text-blog-muted");
-                tabWrite.classList.remove("bg-blog-surface", "text-white");
-                tabWrite.classList.add("text-blog-muted");
+                tabPreview.className = "px-3 py-1 rounded-md text-xs font-medium bg-blog-surface text-white transition";
+                tabWrite.className = "px-3 py-1 rounded-md text-xs font-medium text-blog-muted hover:text-white transition";
             }
+        }
+
+        function openModal(mode) {
+            const modal = document.getElementById("json-modal");
+            const textarea = document.getElementById("modal-json-textarea");
+            const exportOpts = document.getElementById("export-options");
+            const btnUpload = document.getElementById("btn-upload-file");
+            const btnDownload = document.getElementById("btn-download-file");
+            const btnCopy = document.getElementById("btn-copy-json");
+            const btnImport = document.getElementById("btn-apply-import");
+            const errorBanner = document.getElementById("import-error");
+
+            errorBanner.classList.add("hidden");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            if (mode === "export") {
+                document.getElementById("modal-title").textContent = "Export Blog JSON";
+                document.getElementById("modal-subtitle").textContent = "Ready to copy or save as a .json file";
+                textarea.readOnly = false;
+                exportOpts.classList.remove("hidden");
+                btnUpload.classList.add("hidden");
+                btnDownload.classList.remove("hidden");
+                btnCopy.classList.remove("hidden");
+                btnCopy.classList.add("flex");
+                btnImport.classList.add("hidden");
+                btnImport.classList.remove("flex");
+                refreshExportJson();
+            } else {
+                document.getElementById("modal-title").textContent = "Import Blog JSON";
+                document.getElementById("modal-subtitle").textContent = "Paste existing blog JSON or load a .json file to edit";
+                textarea.readOnly = false;
+                textarea.value = "";
+                exportOpts.classList.add("hidden");
+                btnUpload.classList.remove("hidden");
+                btnUpload.classList.add("flex");
+                btnDownload.classList.add("hidden");
+                btnCopy.classList.add("hidden");
+                btnCopy.classList.remove("flex");
+                btnImport.classList.remove("hidden");
+                btnImport.classList.add("flex");
+                setTimeout(() => textarea.focus(), 50);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("json-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function refreshExportJson() {
+            const modeRadio = document.querySelector('input[name="split-mode"]:checked');
+            const mode = modeRadio ? modeRadio.value : "paragraphs";
+            const jsonObj = buildJsonObject(mode);
+            document.getElementById("modal-json-textarea").value = JSON.stringify(jsonObj, null, 2);
+        }
+
+        function copyJsonToClipboard() {
+            const text = document.getElementById("modal-json-textarea").value;
+            navigator.clipboard.writeText(text).then(() => {
+                const label = document.getElementById("copy-btn-label");
+                label.textContent = "Copied!";
+                showToast("JSON copied to clipboard");
+                setTimeout(() => {
+                    label.textContent = "Copy JSON";
+                }, 1800);
+            });
+        }
+
+        function downloadJsonFile() {
+            const text = document.getElementById("modal-json-textarea").value;
+            const slug = (state.title || "blog-post")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+            const blob = new Blob([text], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${slug || "blog-post"}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Downloaded ${a.download}`);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById("modal-json-textarea").value = e.target.result;
+                document.getElementById("import-error").classList.add("hidden");
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        function applyImportedJson() {
+            const raw = document.getElementById("modal-json-textarea").value.trim();
+            const errorBanner = document.getElementById("import-error");
+            const errorText = document.getElementById("import-error-text");
+
+            if (!raw) {
+                errorText.textContent = "Please paste JSON content or select a .json file first.";
+                errorBanner.classList.remove("hidden");
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(raw);
+                if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+                    throw new Error("Root JSON value must be an object { ... }.");
+                }
+
+                loadFromJsonObject(parsed);
+                errorBanner.classList.add("hidden");
+                closeModal();
+                showToast("JSON imported into editor");
+            } catch (err) {
+                errorText.textContent = `Invalid JSON: ${err.message}`;
+                errorBanner.classList.remove("hidden");
+            }
+        }
+
+        function resetToExample() {
+            loadFromJsonObject(DEFAULT_BLOG);
+            showToast("Loaded sample blog");
+        }
+
+        function clearAll() {
+            loadFromJsonObject({
+                date: "",
+                title: "",
+                caption: "",
+                categories: [],
+                content: []
+            });
+            document.getElementById("input-title").focus();
+            showToast("Started a blank post");
         }
 
         function showToast(message) {
             const toast = document.getElementById("toast");
             document.getElementById("toast-msg").textContent = message;
             toast.classList.remove("translate-y-16", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
                 toast.classList.add("translate-y-16", "opacity-0");
-            }, 2600);
+            }, 2200);
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, (m) => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
-        // Close modal on Escape key or backdrop click
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeModal();
-        });
         document.getElementById("json-modal").addEventListener("click", (e) => {
-            if (e.target.id === "json-modal") closeModal();
+            if (e.target === e.currentTarget) closeModal();
         });
     </script>
 </body>
