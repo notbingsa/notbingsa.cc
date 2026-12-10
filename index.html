@@ -918,7 +918,9 @@
       for (const source of sources) {
         const result = await fetchSequentialJsonCollection(source.baseUrl);
         if (result.items.length > 0) {
-          SITE_PROJECTS = result.items;
+          SITE_PROJECTS = [...result.items].sort((a, b) =>
+            String(a.title || '').localeCompare(String(b.title || ''), undefined, { sensitivity: 'base' })
+          );
           projectLoadStatus = 'loaded';
           renderProjectsView();
           showToast(source.label);
