@@ -1,6 +1,6 @@
 {
   "title": "notbingsa.cc",
   "caption": "a cool site where i can show/host things",
-  "goto": "yourealreadyherething"
+  "goto": "showToast('You are already here!')"
   "src": "https://github.com/notbingsa/notbingsa.cc"
 }
