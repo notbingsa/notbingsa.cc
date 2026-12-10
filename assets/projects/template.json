@@ -1,0 +1,9 @@
+-- yo this a template
+-- i made everything one word so its selectable with 2 clicks (im lazy)
+-- this is also the same for blogs
+{
+  "title": "nameofproject",
+  "caption": "tinydescription",
+  "goto": "whereitis"
+  "src": "lookatcode"
+}
