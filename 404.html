@@ -1,12 +1,120 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-  <meta name="robots" content="noindex, nofollow">
-  <meta charset="utf-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — notbingsa.cc</title>
+
+  <!-- Load Inter & Lexend fonts, Font Awesome icons, and Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700&family=Lexend:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Lexend', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            base00: '#0b0c10',
+            base01: '#14161d',
+            base04: '#7d8590',
+            base05: '#e6edf3',
+            accent: '#7aa2f7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <style>
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    .domain-title {
+      display: block;
+      margin: 0;
+      font-family: "Lexend", "Inter", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 48px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .domain-title {
+        font-size: 64px;
+        line-height: 64px;
+      }
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2430;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2c3344;
+    }
+  </style>
 </head>
-<body>
-  <h1>404</h1>
-  <p>Nothing here. <a href="/">Go home</a></p>
+<body class="bg-base00 text-base05 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-6 selection:bg-accent/30 selection:text-white relative overflow-hidden">
+
+  <!-- Main 404 Container (Text & Buttons Dead-Center) -->
+  <main class="relative w-full max-w-md flex flex-col items-center text-center z-10">
+
+    <!-- GIF positioned above without pushing the text/buttons off-center -->
+    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-5 pointer-events-none">
+      <img 
+        src="./assets/404/logo.gif" 
+        alt="sounds like even spongebob 404'd." 
+        class="w-28 sm:w-36 h-auto rounded-xl select-none"
+        onerror="this.style.display='none'"
+      />
+    </div>
+
+    <!-- Main Heading using your domain-title class -->
+    <h1 class="domain-title mb-3">404</h1>
+
+    <!-- Subtitle / Description -->
+    <p class="text-base04 text-sm sm:text-base font-normal leading-relaxed mb-8 max-w-xs sm:max-w-sm">
+      The page you're looking for is gone, moved, never existed, or went on an adventure.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="https://notbingsa.cc" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-base01 hover:bg-[#1b1e28] border border-white/10 hover:border-accent/40 text-sm font-medium text-base05 hover:text-white transition-all duration-200 shadow-sm group">
+        <i class="fa-solid fa-house text-xs text-base04 group-hover:text-accent transition-colors duration-200"></i>
+        <span>Home</span>
+      </a>
+
+      <button type="button" onclick="history.back()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-base01 hover:bg-[#1b1e28] border border-white/10 hover:border-accent/40 text-sm font-medium text-base05 hover:text-white transition-all duration-200 shadow-sm group cursor-pointer">
+        <i class="fa-solid fa-arrow-left text-xs text-base04 group-hover:text-accent group-hover:-translate-x-0.5 transition-all duration-200"></i>
+        <span>Go back</span>
+      </button>
+    </div>
+
+  </main>
+
 </body>
 </html>
