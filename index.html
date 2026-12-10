@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>notbingsa.cc</title>
-  <!-- Load Inter & Lexend fonts, Font Awesome icons, and Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700&family=Lexend:wght@600;800&display=swap" rel="stylesheet" />
@@ -50,7 +49,6 @@
       color: #ffffff;
     }
 
-    /* Subtle custom scrollbar for the projects list on tall content */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -69,26 +67,42 @@
 </head>
 <body class="bg-base00 text-base05 font-sans min-h-dvh w-full flex flex-col justify-between antialiased selection:bg-accent/30 selection:text-base05 overflow-x-hidden">
 
-  <!-- Full-screen honsescan loading overlay that fades out once verified -->
+  <div
+    id="asset-loader-gate"
+    role="status"
+    aria-live="polite"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-base00 px-6 text-center transition-opacity duration-300 ease-out opacity-100"
+  >
+    <div class="w-full max-w-sm flex flex-col items-center gap-3">
+      <div class="text-xl sm:text-2xl font-bold tracking-wide text-base05" style="font-family: 'Lexend', 'Inter', sans-serif;">
+        loading assets
+      </div>
+      <div id="asset-loader-counter" class="text-sm sm:text-base font-mono text-accent">0/0</div>
+      <div id="asset-loader-status" class="text-xs sm:text-sm text-base04">preparing assets...</div>
+    </div>
+  </div>
+
   <div
     id="honsescan-gate"
     role="status"
     aria-live="polite"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-base00 px-6 text-center transition-opacity duration-500 ease-out opacity-100"
+    class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-base00 px-6 text-center transition-opacity duration-500 ease-out opacity-0"
   >
     <div class="w-full max-w-sm lg:max-w-md xl:max-w-lg flex flex-col items-center gap-3.5 lg:gap-4 xl:gap-5">
       <img
-        src="./assets/honsescan/logo.gif"
-        alt="where the honse at?"
+        id="honsescan-logo"
+        src=""
+        alt="honse"
+        data-local-src="/assets/honsescan/logo.gif"
+        data-fallback-src="https://notbingsa.cc/assets/honsescan/logo.gif"
+        data-placeholder="https://placehold.co/128x128/0b0c10/e6edf3?text=honse"
         class="w-28 h-28 sm:w-32 sm:h-32 lg:w-44 lg:h-44 xl:w-52 xl:h-52 object-contain rounded-2xl"
-        onerror="this.onerror=null;this.src='https://placehold.co/128x128/0b0c10/e6edf3?text=honse';"
       />
       <div class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-wide text-base05 leading-none">honsescan</div>
       <div id="scan-status" class="text-sm sm:text-base lg:text-lg xl:text-xl text-base04 min-h-[24px] lg:min-h-[28px] max-w-full break-words leading-snug">scanning for bots...</div>
     </div>
   </div>
 
-  <!-- Top Header Bar with brand on left and Home / Projects / Blogs navigation -->
   <header class="w-full border-b border-white/10 bg-base00/90 backdrop-blur-sm sticky top-0 z-30">
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <span
@@ -128,7 +142,6 @@
     </div>
   </header>
 
-  <!-- Floating Back to Blogs button that fades in near the top once the inline button scrolls off screen -->
   <div
     id="floating-back-wrapper"
     class="fixed top-[4.25rem] left-0 right-0 z-20 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 ease-out"
@@ -146,7 +159,6 @@
     </div>
   </div>
 
-  <!-- Floating Blogs Controls (Scroll to top on left, Reset filters on right when scrolling down) -->
   <div
     id="floating-blogs-wrapper"
     class="fixed top-[4.25rem] left-0 right-0 z-20 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 ease-out"
@@ -174,14 +186,12 @@
     </div>
   </div>
 
-  <!-- Main Content Area switching cleanly between Home, Projects, Blogs, and Blog Article -->
   <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-12 flex flex-col justify-center">
 
-    <!-- Centered Home View -->
     <section
       id="home-view"
       aria-label="Home"
-      class="w-full flex flex-col items-center justify-center text-center my-auto"
+      class="w-full min-h-[calc(100dvh-10rem)] flex flex-col items-center justify-center text-center my-auto"
     >
       <div id="home" class="inline-block px-2 sm:px-4 py-1 sm:py-2 select-none max-w-full">
         <h1 id="top" class="domain-title break-words">
@@ -189,7 +199,6 @@
         </h1>
       </div>
 
-      <!-- Bare / unboxed social icons with clean hover & focus tooltips -->
       <ul class="socials mt-6 sm:mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-6 md:gap-7 max-w-full" aria-label="Social links">
         <li class="relative group/tip">
           <a
@@ -301,13 +310,12 @@
       </ul>
     </section>
 
-    <!-- Projects View (hidden by default until switched via header) -->
     <section
       id="projects-view"
       aria-label="Projects"
       class="hidden w-full my-auto"
     >
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-base05" style="font-family: 'Lexend', 'Inter', sans-serif;">
             Projects
@@ -319,17 +327,15 @@
       </div>
 
       <div id="projects-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Project cards populated cleanly via JavaScript -->
       </div>
     </section>
 
-    <!-- Blogs List View -->
     <section
       id="blogs-view"
       aria-label="Blogs"
       class="hidden w-full my-auto"
     >
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-base05" style="font-family: 'Lexend', 'Inter', sans-serif;">
             Blogs
@@ -340,7 +346,6 @@
         </div>
       </div>
 
-      <!-- Search input and filter dropdown button -->
       <div id="blogs-toolbar" class="mt-5 flex items-center gap-2">
         <div class="relative flex-1">
           <i class="fa-solid fa-magnifying-glass text-xs text-base04 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -361,7 +366,6 @@
           </button>
         </div>
 
-        <!-- Filter popover trigger & dropdown -->
         <div id="blog-filter-dropdown-wrapper" class="relative shrink-0">
           <button
             id="blog-filter-toggle"
@@ -405,18 +409,15 @@
               aria-label="Category options"
               class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-0.5"
             >
-              <!-- Category checkboxes populated cleanly via JavaScript -->
             </div>
           </div>
         </div>
       </div>
 
       <div id="blogs-list" class="mt-5 flex flex-col gap-4">
-        <!-- Clickable blog post cards populated cleanly via JavaScript -->
       </div>
     </section>
 
-    <!-- Single Blog Article Reader View -->
     <section
       id="blog-article-view"
       aria-label="Blog Article"
@@ -438,13 +439,11 @@
           style="font-family: 'Lexend', 'Inter', sans-serif;"
         ></h1>
 
-        <!-- Caption directly below title with full width -->
         <p
           id="article-caption"
           class="mt-2.5 text-xs sm:text-sm text-base04 italic leading-relaxed"
         ></p>
 
-        <!-- Clean metadata row: date + category badges -->
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex items-center gap-1.5 text-xs text-base04">
             <i class="fa-regular fa-calendar text-[11px] text-accent/80"></i>
@@ -466,7 +465,6 @@
 
   </main>
 
-  <!-- Bottom-right toast notification stack container (up to 5 active toasts) -->
   <div
     id="toast-container"
     aria-live="polite"
@@ -474,308 +472,471 @@
   ></div>
 
   <script>
-    // Proof-of-work storage constants and state for honsescan
-    const CACHE_NAME = "honsescan-proof-v1";
-    const CACHE_KEY = "/__honsescan_verified__";
-    const WINDOW_PREFIX = "honsescan:";
-    const SESSION_KEY = "honsescan_verified_session";
-    const PROOF_TTL_MS = 30 * 1000;
-    const memoryProof = { data: null };
-    let scanRunId = 0;
-    let dismissTimer = null;
+    const MAX_SEQUENTIAL_SCAN = 100;
+    const NOTBINGSA_ORIGIN = 'https://notbingsa.cc';
+    const DEFAULT_IMG_PLACEHOLDER = 'https://placehold.co/600x400/14161d/7d8590?text=asset+unavailable';
+    const activeToasts = [];
 
-    // Fade out the loading overlay and reveal the page once honsescan succeeds
-    function revealPageAfterSuccess() {
-      const gate = document.getElementById("honsescan-gate");
-      if (!gate) return;
+    let SITE_PROJECTS = [];
+    let BLOG_POSTS = [];
+    let projectLoadStatus = 'loading';
+    let blogLoadStatus = 'loading';
 
-      if (dismissTimer) {
-        clearTimeout(dismissTimer);
-        dismissTimer = null;
-      }
+    const blogFilterState = {
+      query: '',
+      selectedCategories: new Set(),
+      popoverOpen: false,
+    };
 
-      dismissTimer = setTimeout(() => {
-        gate.classList.remove("opacity-100");
-        gate.classList.add("opacity-0", "pointer-events-none");
-        setTimeout(() => {
-          gate.remove();
-        }, 520);
-      }, 450);
+    function escapeText(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // Update the honsescan status label safely for the active scan run
-    function setStatus(text, isSuccess = false, expectedRunId = null) {
-      if (expectedRunId !== null && expectedRunId !== scanRunId) return;
-      const el = document.getElementById("scan-status");
-      if (!el) return;
-      el.classList.toggle("text-emerald-400", isSuccess);
-      el.classList.toggle("font-semibold", isSuccess);
-      el.classList.toggle("text-base04", !isSuccess);
-      el.textContent = text;
-      if (isSuccess) {
+    function showToast(message, durationMs = 3200) {
+      const container = document.getElementById('toast-container');
+      if (!container || !message) return;
+
+      const dismissToast = (toast, slideRight = false) => {
+        if (!toast || toast.dataset.dismissing === 'true') return;
+        toast.dataset.dismissing = 'true';
+
+        const idx = activeToasts.indexOf(toast);
+        if (idx !== -1) activeToasts.splice(idx, 1);
+
+        toast.classList.remove('opacity-100', 'translate-y-0', 'translate-x-0');
+        toast.classList.add('opacity-0');
+        if (slideRight) {
+          toast.classList.add('translate-x-full');
+        } else {
+          toast.classList.add('translate-y-2');
+        }
+
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 220);
+      };
+
+      while (activeToasts.length >= 5) {
+        const oldest = activeToasts[0];
+        dismissToast(oldest, true);
+      }
+
+      const toast = document.createElement('div');
+      toast.setAttribute('role', 'status');
+      toast.className =
+        'pointer-events-auto max-w-xs sm:max-w-sm rounded-xl bg-base01/95 backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-base05 shadow-xl transition-all duration-200 flex items-center gap-2.5 opacity-0 translate-y-2';
+
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid fa-circle-info text-accent shrink-0 text-sm';
+      icon.setAttribute('aria-hidden', 'true');
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'leading-snug';
+      textSpan.textContent = String(message);
+
+      toast.appendChild(icon);
+      toast.appendChild(textSpan);
+
+      container.appendChild(toast);
+      activeToasts.push(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
+      });
+
+      setTimeout(() => {
+        dismissToast(toast, false);
+      }, Math.max(800, durationMs));
+    }
+
+    function waitForImageSettled(img, timeoutMs = 2500) {
+      return new Promise((resolve) => {
+        if (!img) {
+          resolve();
+          return;
+        }
+
+        const localSrc = img.getAttribute('data-local-src') || '';
+        const fallbackSrc = img.getAttribute('data-fallback-src') || '';
+        const placeholderSrc = img.getAttribute('data-placeholder') || DEFAULT_IMG_PLACEHOLDER;
+
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          img.removeEventListener('load', onLoad);
+          img.removeEventListener('error', onError);
+          resolve();
+        };
+
+        const timer = setTimeout(done, timeoutMs);
+
+        const tryStage = (stage) => {
+          if (stage === 'local' && localSrc) {
+            img.dataset.assetStage = 'local';
+            img.src = localSrc;
+          } else if (stage === 'online' && fallbackSrc) {
+            img.dataset.assetStage = 'online';
+            img.src = fallbackSrc;
+          } else if (stage === 'placeholder' && placeholderSrc) {
+            img.dataset.assetStage = 'placeholder';
+            img.src = placeholderSrc;
+          } else {
+            done();
+          }
+        };
+
+        const onLoad = () => {
+          done();
+        };
+
+        const onError = () => {
+          const currentStage = img.dataset.assetStage || 'local';
+          if (currentStage === 'local' && fallbackSrc) {
+            setTimeout(() => {
+              if (!finished) tryStage('online');
+            }, 1000);
+          } else if (currentStage === 'online' && placeholderSrc) {
+            tryStage('placeholder');
+          } else {
+            done();
+          }
+        };
+
+        img.addEventListener('load', onLoad);
+        img.addEventListener('error', onError);
+
+        if (localSrc) {
+          tryStage('local');
+        } else if (fallbackSrc) {
+          tryStage('online');
+        } else {
+          tryStage('placeholder');
+        }
+      });
+    }
+
+    function setupGlobalAssetFallbacks(root = document) {
+      const imgs = root.querySelectorAll('img');
+      imgs.forEach((img) => {
+        if (img.id === 'honsescan-logo') return;
+        img.addEventListener('error', () => {
+          const fallbackSrc = img.getAttribute('data-fallback-src');
+          const placeholderSrc = img.getAttribute('data-placeholder') || DEFAULT_IMG_PLACEHOLDER;
+          if (fallbackSrc && img.dataset.fallbackApplied !== 'online') {
+            img.dataset.fallbackApplied = 'online';
+            img.src = fallbackSrc;
+          } else if (img.dataset.fallbackApplied !== 'placeholder') {
+            img.dataset.fallbackApplied = 'placeholder';
+            img.src = placeholderSrc;
+          }
+        });
+      });
+    }
+
+    function parseInlineMarkdown(text) {
+      return escapeText(text)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*|mailto:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 hover:text-base05 transition-colors">$1</a>')
+        .replace(/~~([^~]+)~~/g, '<del class="line-through">$1</del>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-base01 border border-white/10 text-xs text-accent">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-base05">$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em class="italic">$1</em>');
+    }
+
+    function renderMarkdownBlock(block) {
+      const trimmed = String(block ?? '').trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('### ')) {
+        return `<h3 class="text-base sm:text-lg font-bold text-base05 pt-2">${parseInlineMarkdown(trimmed.slice(4))}</h3>`;
+      }
+      if (trimmed.startsWith('## ')) {
+        return `<h2 class="text-lg sm:text-xl font-bold text-base05 pt-2">${parseInlineMarkdown(trimmed.slice(3))}</h2>`;
+      }
+      if (trimmed.startsWith('> ')) {
+        return `<blockquote class="border-l-2 border-accent/60 pl-4 italic text-base04">${parseInlineMarkdown(trimmed.slice(2))}</blockquote>`;
+      }
+      return `<p>${parseInlineMarkdown(trimmed)}</p>`;
+    }
+
+    function updateAssetLoaderUi(done, total, statusText) {
+      const counterEl = document.getElementById('asset-loader-counter');
+      const statusEl = document.getElementById('asset-loader-status');
+      if (counterEl) {
+        counterEl.textContent = `${done}/${total}`;
+      }
+      if (statusEl && statusText) {
+        statusEl.textContent = statusText;
+      }
+    }
+
+    function hideAssetLoaderGate() {
+      const loaderGate = document.getElementById('asset-loader-gate');
+      if (!loaderGate) return;
+      loaderGate.classList.remove('opacity-100');
+      loaderGate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        loaderGate.classList.add('hidden');
+      }, 320);
+    }
+
+    function showHonseScanGate() {
+      const scanGate = document.getElementById('honsescan-gate');
+      const statusEl = document.getElementById('scan-status');
+      if (statusEl) {
+        statusEl.className = 'text-sm sm:text-base lg:text-lg xl:text-xl text-base04 min-h-[24px] lg:min-h-[28px] max-w-full break-words leading-snug';
+        statusEl.textContent = 'scanning for bots...';
+      }
+      if (!scanGate) return;
+      scanGate.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        scanGate.classList.remove('opacity-0');
+        scanGate.classList.add('opacity-100');
+      });
+    }
+
+    async function loadAssetsWithCounter() {
+      const logoEl = document.getElementById('honsescan-logo');
+      const issues = [];
+      let completed = 0;
+      const totalSteps = 3;
+
+      updateAssetLoaderUi(0, totalSteps, 'loading logo...');
+
+      try {
+        await waitForImageSettled(logoEl, 2500);
+        if (!logoEl || !logoEl.complete || logoEl.naturalWidth === 0) {
+          issues.push('Logo asset fallback/load issue');
+        }
+      } catch {
+        issues.push('Logo asset failed to load');
+      } finally {
+        completed++;
+        updateAssetLoaderUi(completed, totalSteps, 'loading projects...');
+      }
+
+      try {
+        await loadProjects();
+        if (projectLoadStatus === 'error') {
+          issues.push('Projects could not be loaded');
+        }
+      } catch {
+        issues.push('Projects failed to load');
+      } finally {
+        completed++;
+        updateAssetLoaderUi(completed, totalSteps, 'loading blogs...');
+      }
+
+      try {
+        await loadBlogPosts();
+        if (blogLoadStatus === 'error') {
+          issues.push('Blogs could not be loaded');
+        }
+      } catch {
+        issues.push('Blogs failed to load');
+      } finally {
+        completed++;
+        updateAssetLoaderUi(completed, totalSteps, 'assets ready');
+      }
+
+      if (issues.length > 0) {
+        showToast(`Notice: ${issues.join(' • ')}. Continuing...`);
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      hideAssetLoaderGate();
+      showHonseScanGate();
+    }
+
+    function revealPageAfterSuccess() {
+      const gate = document.getElementById('honsescan-gate');
+      if (!gate) return;
+      gate.classList.remove('opacity-100');
+      gate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        gate.classList.add('hidden');
+      }, 520);
+    }
+
+    async function runHonseScan(durationSeconds = 4, autoReveal = true) {
+      const statusEl = document.getElementById('scan-status');
+      const startTime = performance.now();
+      const targetBudgetMs = Math.max(400, Math.floor(durationSeconds * 1000));
+
+      if (statusEl) {
+        statusEl.className = 'text-sm sm:text-base lg:text-lg xl:text-xl text-base04 min-h-[24px] lg:min-h-[28px] max-w-full break-words leading-snug';
+        statusEl.textContent = 'scanning for bots...';
+      }
+
+      const checks = [
+        async () => {
+          const hasDom = typeof document !== 'undefined' && !!document.body;
+          const hasViewport = typeof window !== 'undefined' && window.innerWidth > 0 && window.innerHeight > 0;
+          return hasDom && hasViewport;
+        },
+        async () => {
+          const ua = typeof navigator !== 'undefined' ? String(navigator.userAgent || '') : '';
+          const isHeadless = /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua);
+          return !isHeadless;
+        },
+        async () => {
+          const perfOk = typeof performance !== 'undefined' && typeof performance.now === 'function';
+          const storageOk = (() => {
+            try {
+              const key = '__honse_probe__';
+              sessionStorage.setItem(key, '1');
+              sessionStorage.removeItem(key);
+              return true;
+            } catch {
+              return true;
+            }
+          })();
+          return perfOk && storageOk;
+        },
+        async () => {
+          const img = document.getElementById('honsescan-logo');
+          if (!img) return true;
+          return img.complete && img.naturalWidth > 0;
+        },
+        async () => {
+          const targetPrefix = '0000';
+          const challenge = `honsescan:${location.hostname || 'local'}:${window.innerWidth}x${window.innerHeight}`;
+
+          if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+            const encoder = new TextEncoder();
+            let nonce = 0;
+            while (nonce < 250000) {
+              const payload = `${challenge}:${nonce}`;
+              const digestBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(payload));
+              const bytes = new Uint8Array(digestBuffer);
+              let hex = '';
+              for (let i = 0; i < 4; i++) {
+                hex += bytes[i].toString(16).padStart(2, '0');
+              }
+              if (hex.startsWith(targetPrefix)) {
+                return true;
+              }
+              nonce++;
+            }
+            return false;
+          }
+
+          return true;
+        }
+      ];
+
+      const perCheckDelay = Math.max(120, Math.floor(targetBudgetMs / checks.length));
+
+      for (const runCheck of checks) {
+        const stepStart = performance.now();
+        try {
+          await runCheck();
+        } catch {
+          // Continue scan even if a probe throws
+        }
+        const jitter = Math.floor(Math.random() * 140) - 40;
+        const waitMs = Math.max(60, perCheckDelay + jitter - Math.round(performance.now() - stepStart));
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+
+      const elapsedSeconds = ((performance.now() - startTime) / 1000).toFixed(2);
+      if (statusEl) {
+        statusEl.className = 'text-sm sm:text-base lg:text-lg xl:text-xl font-medium text-emerald-400 min-h-[24px] lg:min-h-[28px] max-w-full break-words leading-snug';
+        statusEl.textContent = `yep, you're in (${elapsedSeconds}s)`;
+      }
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, 750);
+      });
+
+      if (autoReveal) {
         revealPageAfterSuccess();
       }
     }
 
-    // Validate proof structure and ensure it has not expired past 30 seconds
-    function isProofValid(payload) {
-      if (!payload || !payload.verified) return false;
-      if (typeof payload.expiresAt === "number") {
-        return Date.now() < payload.expiresAt;
-      }
-      return false;
+    function parseLenientJson(rawText) {
+      const normalized = String(rawText || '')
+        .replace(/(["0-9truefalsn\]\}])\s*\r?\n(\s*"[^"]+"\s*:)/g, '$1,\n$2')
+        .replace(/,\s*([}\]])/g, '$1');
+      return JSON.parse(normalized);
     }
 
-    // Read any verification proof stored in sessionStorage
-    function readSessionProof() {
-      try {
-        const raw = window.sessionStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return isProofValid(parsed) ? parsed : null;
-      } catch {
-        return null;
-      }
-    }
-
-    // Persist verification proof in sessionStorage
-    function writeSessionProof(payload) {
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-      } catch {}
-    }
-
-    // Read any verification proof stored on window.name
-    function parseWindowProof() {
-      try {
-        if (typeof window.name !== "string" || !window.name.startsWith(WINDOW_PREFIX)) {
-          return null;
-        }
-        const parsed = JSON.parse(window.name.slice(WINDOW_PREFIX.length));
-        return isProofValid(parsed) ? parsed : null;
-      } catch {
-        return null;
-      }
-    }
-
-    // Persist verification proof onto window.name
-    function writeWindowProof(payload) {
-      try {
-        window.name = WINDOW_PREFIX + JSON.stringify(payload);
-      } catch {}
-    }
-
-    // Bound asynchronous storage calls so slow or blocked APIs do not stall UI
-    function withTimeout(promise, ms = 400) {
-      return Promise.race([
-        promise,
-        new Promise((resolve) => setTimeout(() => resolve(null), ms))
-      ]);
-    }
-
-    // Read proof from Cache Storage if available
-    async function readCacheProof() {
-      if (!("caches" in window)) return null;
-      try {
-        const cache = await withTimeout(caches.open(CACHE_NAME));
-        if (!cache) return null;
-        const match = await withTimeout(cache.match(CACHE_KEY));
-        if (!match) return null;
-        const parsed = await withTimeout(match.json());
-        return isProofValid(parsed) ? parsed : null;
-      } catch {
-        return null;
-      }
-    }
-
-    // Write proof to Cache Storage if available
-    async function writeCacheProof(payload) {
-      if (!("caches" in window)) return;
-      try {
-        const cache = await withTimeout(caches.open(CACHE_NAME));
-        if (!cache) return;
-        const response = new Response(JSON.stringify(payload), {
-          headers: { "Content-Type": "application/json" }
-        });
-        await withTimeout(cache.put(CACHE_KEY, response));
-      } catch {}
-    }
-
-    // Check memory, sessionStorage, window.name, and Cache Storage for a valid unexpired proof
-    async function loadExistingProof() {
-      if (isProofValid(memoryProof.data)) return memoryProof.data;
-      memoryProof.data = null;
-
-      const sessProof = readSessionProof();
-      if (sessProof) {
-        memoryProof.data = sessProof;
-        return sessProof;
-      }
-
-      const winProof = parseWindowProof();
-      if (winProof) {
-        memoryProof.data = winProof;
-        writeSessionProof(winProof);
-        return winProof;
-      }
-
-      const cacheProof = await readCacheProof();
-      if (cacheProof) {
-        memoryProof.data = cacheProof;
-        writeSessionProof(cacheProof);
-        writeWindowProof(cacheProof);
-        return cacheProof;
-      }
-
-      return null;
-    }
-
-    // Save verified proof with a 30-second expiration across all available storage layers
-    async function saveProof(payload) {
-      const timedPayload = {
-        ...payload,
-        expiresAt: Date.now() + PROOF_TTL_MS
-      };
-      memoryProof.data = timedPayload;
-      writeSessionProof(timedPayload);
-      writeWindowProof(timedPayload);
-      await writeCacheProof(timedPayload);
-    }
-
-    // Compute a SHA-256 hex digest with a deterministic fallback hash
-    async function sha256Hex(text) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      }
-      let h = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        h ^= text.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return ((h >>> 0).toString(16).padStart(8, "0")).repeat(8);
-    }
-
-    // Generate a random seed per scan run
-    function makeSeed() {
-      if (window.crypto && typeof crypto.randomUUID === "function") {
-        return crypto.randomUUID();
-      }
-      return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    }
-
-    // Run proof-of-work scan yielding periodically to keep the UI responsive
-    async function runHonseScan(leadingZeros = 4, checkSession = true) {
-      const currentRun = ++scanRunId;
-      setStatus("scanning for bots...", false, currentRun);
-
-      if (checkSession) {
-        const existing = await loadExistingProof();
-        if (currentRun !== scanRunId) return;
-        if (existing && existing.verified) {
-          setStatus("yup, you're real! (skipped)", true, currentRun);
-          return;
-        }
-      }
-
-      const prefix = "0".repeat(leadingZeros);
-      const seed = makeSeed();
-      const start = performance.now();
-      let sliceStart = start;
-      let nonce = 0;
-
-      while (currentRun === scanRunId) {
-        nonce++;
-        const digest = await sha256Hex(`${seed}:${nonce}`);
-        if (currentRun !== scanRunId) return;
-
-        if (digest.startsWith(prefix)) {
-          const timeTook = `${((performance.now() - start) / 1000).toFixed(2)}s`;
-          await saveProof({
-            verified: true,
-            seed,
-            nonce,
-            digest,
-            timeTook
-          });
-          if (currentRun !== scanRunId) return;
-
-          setStatus(`yup, you're real! (time took: ${timeTook})`, true, currentRun);
-          return;
-        }
-
-        if (performance.now() - sliceStart >= 12) {
-          await new Promise((resolve) => setTimeout(resolve, 0));
-          sliceStart = performance.now();
-        }
-      }
-    }
-
-    // Project list rendered inside the Projects tab
-    const SITE_PROJECTS = [
-      {
-        title: 'notbingsa.cc',
-        category: 'notbingsa.cc',
-        description: 'a cool site where i can show/host things',
-        goLabel: 'Go',
-        sourceLabel: 'Source Code',
-        sourceHref: 'https://github.com/notbingsa/notbingsa.cc',
-        howLabel: 'How?'
-      }
-    ];
-
-    // Blog articles loaded dynamically from ./assets/blogs/{id}.json (with fallback to https://notbingsa.cc/assets/blogs/{id}.json)
-    let BLOG_POSTS = [];
-    let blogLoadStatus = 'loading'; // 'loading' | 'loaded' | 'empty' | 'error'
-
-    /**
-     * Sequentially fetches incrementing blog JSON files (1.json, 2.json, ...) from a given base directory
-     * until a missing file (non-OK response) is reached, returning them sorted from highest ID to lowest ID.
-     * Also tracks whether the directory/endpoint itself responded cleanly vs errored out.
-     * @param {string} baseUrl
-     * @returns {Promise<{ posts: object[], reachable: boolean }>}
-     */
-    async function fetchSequentialBlogsFrom(baseUrl) {
-      const posts = [];
-      let currentId = 1;
+    async function fetchSequentialJsonCollection(baseUrl) {
+      const items = [];
       let reachable = false;
-      const MAX_BLOG_SCAN = 500;
+      let currentId = 1;
 
-      while (currentId <= MAX_BLOG_SCAN) {
+      while (currentId <= MAX_SEQUENTIAL_SCAN) {
         try {
           const response = await fetch(`${baseUrl}/${currentId}.json`, { cache: 'no-cache' });
           if (response.status === 404) {
-            // A clean 404 means the server/directory responded, we just hit the end of numbered posts
             reachable = true;
             break;
           }
-          if (!response.ok) break;
+          if (!response.ok) {
+            break;
+          }
 
           reachable = true;
-          const data = await response.json();
-          const postObj = Array.isArray(data) ? data[0] : data;
-          if (!postObj || typeof postObj !== 'object' || Array.isArray(postObj)) break;
+          const rawText = await response.text();
+          const parsed = parseLenientJson(rawText);
+          const entry = Array.isArray(parsed) ? parsed[0] : parsed;
 
-          posts.push({
-            ...postObj,
-            id: String(postObj.id ?? currentId),
-            _numericId: currentId
-          });
+          if (entry && typeof entry === 'object') {
+            items.push({
+              ...entry,
+              id: entry.id ?? String(currentId),
+              _numericId: currentId
+            });
+          }
           currentId++;
         } catch {
           break;
         }
       }
 
-      // Sort descending so highest ID (newest) is at the top and 1 is at the bottom
-      posts.sort((a, b) => b._numericId - a._numericId);
-      return { posts, reachable };
+      items.sort((a, b) => b._numericId - a._numericId);
+      return { reachable, items };
     }
 
-    /**
-     * Loads blog posts sequentially from ./assets/blogs/{id}.json, falling back to
-     * https://notbingsa.cc/assets/blogs/{id}.json if unavailable, and notifies via toast.
-     */
+    async function loadProjects() {
+      const sources = [
+        { baseUrl: './assets/projects', label: 'Found local projects!' },
+        { baseUrl: 'https://notbingsa.cc/assets/projects', label: 'Found online projects as fallback.' }
+      ];
+
+      let anyReachable = false;
+
+      for (const source of sources) {
+        const result = await fetchSequentialJsonCollection(source.baseUrl);
+        if (result.items.length > 0) {
+          SITE_PROJECTS = result.items;
+          projectLoadStatus = 'loaded';
+          renderProjectsView();
+          showToast(source.label);
+          return;
+        }
+        if (result.reachable) {
+          anyReachable = true;
+        }
+      }
+
+      SITE_PROJECTS = [];
+      projectLoadStatus = anyReachable ? 'empty' : 'error';
+      renderProjectsView();
+      if (!anyReachable) {
+        showToast('Error: Projects not found');
+      }
+    }
+
     async function loadBlogPosts() {
       const sources = [
         { baseUrl: './assets/blogs', label: 'Found local blogs!' },
@@ -785,16 +946,17 @@
       let anyReachable = false;
 
       for (const source of sources) {
-        const { posts, reachable } = await fetchSequentialBlogsFrom(source.baseUrl);
-        if (reachable) anyReachable = true;
-
-        if (posts.length > 0) {
-          BLOG_POSTS = posts;
+        const result = await fetchSequentialJsonCollection(source.baseUrl);
+        if (result.items.length > 0) {
+          BLOG_POSTS = result.items;
           blogLoadStatus = 'loaded';
           renderBlogCategoryFilters();
           renderBlogsList();
           showToast(source.label);
           return;
+        }
+        if (result.reachable) {
+          anyReachable = true;
         }
       }
 
@@ -802,316 +964,124 @@
       blogLoadStatus = anyReachable ? 'empty' : 'error';
       renderBlogCategoryFilters();
       renderBlogsList();
-
-      if (blogLoadStatus === 'error') {
+      if (!anyReachable) {
         showToast('Error: Blogs not found');
       }
     }
 
-    const MAX_TOASTS = 5;
+    function handleProjectGoto(gotoValue) {
+      const action = String(gotoValue || '').trim();
+      if (!action) return;
 
-    /**
-     * Escapes text before injecting into HTML strings.
-     * @param {string} value
-     * @returns {string}
-     */
-    function escapeText(value) {
-      return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    /**
-     * Sanitizes a link URL so only safe http/https/mailto/relative targets are allowed.
-     * @param {string} rawUrl
-     * @returns {string|null}
-     */
-    function sanitizeMarkdownUrl(rawUrl) {
-      const trimmed = String(rawUrl || '').trim();
-      if (!trimmed) return null;
-      if (
-        trimmed.startsWith('https://') ||
-        trimmed.startsWith('http://') ||
-        trimmed.startsWith('mailto:') ||
-        trimmed.startsWith('/') ||
-        trimmed.startsWith('./') ||
-        trimmed.startsWith('#')
-      ) {
-        return escapeText(trimmed);
-      }
-      return null;
-    }
-
-    /**
-     * Parses inline Markdown safely (escaped first): inline code, links, bold+italic, bold, italic, and strikethrough.
-     * @param {string} rawText
-     * @returns {string}
-     */
-    function parseInlineMarkdown(rawText) {
-      const tokens = [];
-      const stash = (html) => {
-        const idx = tokens.length;
-        tokens.push(html);
-        return `\u0000MD${idx}\u0000`;
-      };
-
-      let text = String(rawText || '');
-
-      // 1. Stash inline code spans (`code`) so their inner syntax isn't parsed as bold/italics/links
-      text = text.replace(/`([^`\n]+)`/g, (_, code) =>
-        stash(
-          `<code class="px-1.5 py-0.5 rounded-md bg-base01 border border-white/10 text-accent font-mono text-[0.85em]">${escapeText(
-            code
-          )}</code>`
-        )
-      );
-
-      // 2. Stash Markdown links [label](url)
-      text = text.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (full, label, url) => {
-        const safeHref = sanitizeMarkdownUrl(url);
-        if (!safeHref) return escapeText(full);
-        const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://');
-        const extraAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-        // Allow bold/italic inside link text
-        const formattedLabel = formatEmphasis(escapeText(label));
-        return stash(
-          `<a href="${safeHref}"${extraAttrs} class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent hover:text-white transition-colors">${formattedLabel}</a>`
-        );
-      });
-
-      // 3. Escape remaining raw HTML characters
-      text = escapeText(text);
-
-      // 4. Apply bold, italic, and strikethrough formatting
-      text = formatEmphasis(text);
-
-      // 5. Restore stashed tokens
-      return text.replace(/\u0000MD(\d+)\u0000/g, (_, idx) => tokens[Number(idx)] || '');
-    }
-
-    /**
-     * Applies ***bold italic***, **bold**, *italic*, and ~~strikethrough~~ on already-escaped text.
-     * @param {string} escapedText
-     * @returns {string}
-     */
-    function formatEmphasis(escapedText) {
-      return escapedText
-        .replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong class="font-bold text-base05"><em>$1</em></strong>')
-        .replace(/___([^_\n]+)___/g, '<strong class="font-bold text-base05"><em>$1</em></strong>')
-        .replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-bold text-base05">$1</strong>')
-        .replace(/__([^_\n]+)__/g, '<strong class="font-bold text-base05">$1</strong>')
-        .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em class="italic">$2</em>')
-        .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, '$1<em class="italic">$2</em>')
-        .replace(/~~([^~\n]+)~~/g, '<del class="line-through text-base04">$1</del>');
-    }
-
-    /**
-     * Renders a blog content entry (string block with optional newlines, headings, lists, blockquotes, and inline Markdown)
-     * into safe HTML. Headings are capped cleanly below the main article title (text-2xl sm:text-4xl).
-     * @param {string} block
-     * @returns {string}
-     */
-    function renderMarkdownBlock(block) {
-      const lines = String(block || '').split(/\r?\n/);
-      const output = [];
-      let listItems = [];
-
-      const flushList = () => {
-        if (listItems.length > 0) {
-          output.push(
-            `<ul class="list-disc pl-5 space-y-1.5 text-base05/90">${listItems.join('')}</ul>`
-          );
-          listItems = [];
-        }
-      };
-
-      for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed) {
-          flushList();
-          continue;
-        }
-
-        // Headings (# through ####) sized cleanly smaller than the article title (text-2xl sm:text-4xl)
-        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
-        if (headingMatch) {
-          flushList();
-          const level = headingMatch[1].length;
-          const content = parseInlineMarkdown(headingMatch[2]);
-          if (level === 1) {
-            output.push(
-              `<h2 class="text-lg sm:text-xl font-bold tracking-tight text-base05 pt-2" style="font-family: 'Lexend', 'Inter', sans-serif;">${content}</h2>`
-            );
-          } else if (level === 2) {
-            output.push(
-              `<h3 class="text-base sm:text-lg font-bold tracking-tight text-base05 pt-1.5" style="font-family: 'Lexend', 'Inter', sans-serif;">${content}</h3>`
-            );
-          } else {
-            output.push(
-              `<h4 class="text-sm sm:text-base font-semibold text-base05 pt-1">${content}</h4>`
-            );
-          }
-          continue;
-        }
-
-        // Unordered list items (- or *)
-        const listMatch = trimmed.match(/^[-*]\s+(.+)$/);
-        if (listMatch) {
-          listItems.push(`<li>${parseInlineMarkdown(listMatch[1])}</li>`);
-          continue;
-        }
-
-        flushList();
-
-        // Blockquotes (> quote)
-        const quoteMatch = trimmed.match(/^>\s+(.+)$/);
-        if (quoteMatch) {
-          output.push(
-            `<blockquote class="border-l-2 border-accent/60 pl-3.5 py-0.5 text-base04 italic">${parseInlineMarkdown(
-              quoteMatch[1]
-            )}</blockquote>`
-          );
-          continue;
-        }
-
-        // Standard paragraph
-        output.push(`<p>${parseInlineMarkdown(trimmed)}</p>`);
+      if (/^(https?:\/\/|mailto:|\/|\.\.?\/|#)/i.test(action)) {
+        window.open(action, '_blank', 'noopener,noreferrer');
+        return;
       }
 
-      flushList();
-      return output.join('');
-    }
-
-    /**
-     * Renders monochrome category badge pills for a blog post.
-     * @param {string[]} categories
-     * @returns {string}
-     */
-    function renderCategoryBadges(categories) {
-      return (categories || [])
-        .map(
-          (cat) => `
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/5 border border-white/10 text-base04">
-              ${escapeText(cat)}
-            </span>
-          `
-        )
-        .join('');
-    }
-
-    /**
-     * Dismisses a toast notification by sliding it out to the right.
-     * @param {HTMLElement} toast
-     */
-    function dismissToast(toast) {
-      if (!toast || toast.dataset.dismissing === 'true') return;
-      toast.dataset.dismissing = 'true';
-      toast.classList.remove('opacity-100', 'translate-x-0', 'translate-y-0');
-      toast.classList.add('opacity-0', 'translate-x-full');
-      setTimeout(() => {
-        toast.remove();
-      }, 250);
-    }
-
-    /**
-     * Shows a bottom-right toast notification, stacking up to 5 and sliding the oldest off to the right.
-     * @param {string} message
-     */
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-
-      const activeToasts = Array.from(
-        container.querySelectorAll('[data-toast="true"]:not([data-dismissing="true"])')
-      );
-      if (activeToasts.length >= MAX_TOASTS) {
-        dismissToast(activeToasts[0]);
+      const toastMatch = action.match(/^showToast\(\s*(['"])([\s\S]*?)\1\s*\)\s*;?$/);
+      if (toastMatch) {
+        showToast(toastMatch[2]);
+        return;
       }
 
-      const toast = document.createElement('div');
-      toast.dataset.toast = 'true';
-      toast.className =
-        'pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-base01/95 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-base05 shadow-xl opacity-0 translate-y-2 transition-all duration-200 ease-out';
-      toast.innerHTML = `
-        <i class="fa-solid fa-circle-info text-accent text-xs"></i>
-        <span>${escapeText(message)}</span>
-      `;
-
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
-      });
-
-      setTimeout(() => {
-        dismissToast(toast);
-      }, 3000);
+      try {
+        const runner = new Function('showToast', 'setActiveView', action);
+        runner(showToast, setActiveView);
+      } catch {
+        window.open(action, '_blank', 'noopener,noreferrer');
+      }
     }
 
-    /**
-     * Renders project cards into the Projects view (2-column grid layout).
-     */
     function renderProjectsView() {
       const grid = document.getElementById('projects-grid');
       if (!grid) return;
 
-      grid.innerHTML = SITE_PROJECTS.map(
-        (item) => `
+      if (SITE_PROJECTS.length === 0) {
+        let emptyMessage = 'No projects.';
+        if (projectLoadStatus === 'loading') {
+          emptyMessage = 'Loading projects...';
+        } else if (projectLoadStatus === 'error') {
+          emptyMessage = 'Error: Projects not found';
+        }
+
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl bg-base01/60 border border-white/10 p-6 text-center">
+            <p class="text-sm text-base04">${escapeText(emptyMessage)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = SITE_PROJECTS.map((item, idx) => {
+        const title = item.title || 'Untitled Project';
+        const caption = item.caption || '';
+        const gotoAction = item.goto || '';
+        const sourceHref = item.src || '';
+
+        return `
           <article class="rounded-xl bg-base01 border border-white/10 hover:border-accent/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors">
             <div>
-              <h3 class="text-sm sm:text-base font-semibold text-base05">${escapeText(item.title)}</h3>
-              <p class="mt-2 text-xs sm:text-sm text-base04 leading-relaxed">${escapeText(item.description)}</p>
+              <h3 class="text-sm sm:text-base font-bold text-base05">${escapeText(title)}</h3>
+              <p class="mt-2 text-xs sm:text-sm text-base04 leading-relaxed">${escapeText(caption)}</p>
             </div>
             <div class="pt-1 flex flex-nowrap items-center gap-2">
+              ${
+                gotoAction
+                  ? `<button
+                      type="button"
+                      data-project-index="${idx}"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                      <span>Go</span>
+                    </button>`
+                  : ''
+              }
+
+              ${
+                sourceHref
+                  ? `<a
+                      href="${escapeText(sourceHref)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors"
+                    >
+                      <i class="fa-solid fa-code text-[10px]"></i>
+                      <span>Source Code</span>
+                    </a>`
+                  : ''
+              }
+
               <button
                 type="button"
-                data-project-go="true"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-              >
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                <span>${escapeText(item.goLabel)}</span>
-              </button>
-
-              <a
-                href="${escapeText(item.sourceHref)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors"
-              >
-                <i class="fa-solid fa-code text-[10px]"></i>
-                <span>${escapeText(item.sourceLabel)}</span>
-              </a>
-
-              <button
-                type="button"
-                data-project-category="${escapeText(item.category || item.title)}"
+                data-project-title="${escapeText(title)}"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base00 hover:bg-white/5 border border-white/10 hover:border-accent/50 text-xs font-medium text-base05 hover:text-accent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
               >
                 <i class="fa-regular fa-circle-question text-[10px]"></i>
-                <span>${escapeText(item.howLabel)}</span>
+                <span>How?</span>
               </button>
             </div>
           </article>
-        `
-      ).join('');
+        `;
+      }).join('');
 
-      grid.querySelectorAll('[data-project-go]').forEach((btn) => {
+      grid.querySelectorAll('[data-project-index]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          showToast('You are already here!');
+          const idx = Number(btn.getAttribute('data-project-index'));
+          const project = SITE_PROJECTS[idx];
+          if (project && project.goto) {
+            handleProjectGoto(project.goto);
+          }
         });
       });
 
-      grid.querySelectorAll('[data-project-category]').forEach((btn) => {
+      grid.querySelectorAll('[data-project-title]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const category = btn.getAttribute('data-project-category');
+          const projectTitle = btn.getAttribute('data-project-title');
           setActiveView('blogs');
           resetAllBlogFilters();
-          if (category) {
-            blogFilterState.selectedCategories.add(category);
+          if (projectTitle) {
+            blogFilterState.selectedCategories.add(projectTitle);
             renderBlogCategoryFilters();
             renderBlogsList();
           }
@@ -1119,16 +1089,19 @@
       });
     }
 
-    const blogFilterState = {
-      query: '',
-      selectedCategories: new Set(),
-      popoverOpen: false
-    };
+    function renderCategoryBadges(categories) {
+      if (!Array.isArray(categories) || categories.length === 0) return '';
+      return categories
+        .map(
+          (cat) => `
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-medium text-base04">
+              ${escapeText(cat)}
+            </span>
+          `
+        )
+        .join('');
+    }
 
-    /**
-     * Opens or closes the category filter popover dropdown with smooth scale/fade animation.
-     * @param {boolean} [forceState]
-     */
     function toggleFilterPopover(forceState) {
       const popover = document.getElementById('blog-filter-popover');
       const toggleBtn = document.getElementById('blog-filter-toggle');
@@ -1158,9 +1131,6 @@
       }
     }
 
-    /**
-     * Builds the monochrome category checkbox filters inside the filter dropdown popover.
-     */
     function renderBlogCategoryFilters() {
       const container = document.getElementById('blog-category-filters');
       const countBadge = document.getElementById('blog-filter-count');
@@ -1221,9 +1191,6 @@
       });
     }
 
-    /**
-     * Resets both search query and selected category filters.
-     */
     function resetAllBlogFilters() {
       const blogSearchInput = document.getElementById('blog-search-input');
       if (blogSearchInput) {
@@ -1235,9 +1202,6 @@
       renderBlogsList();
     }
 
-    /**
-     * Renders clickable blog cards into the Blogs list view filtered by search query and checked categories.
-     */
     function renderBlogsList() {
       const list = document.getElementById('blogs-list');
       const resetBtn = document.getElementById('blog-filters-reset');
@@ -1324,12 +1288,7 @@
       updateFloatingControls();
     }
 
-    /**
-     * Toggles the floating "Back to Blogs" pill on the article page and the
-     * floating "Scroll to top" + "Reset filters" pills on the Blogs list page.
-     */
     function updateFloatingControls() {
-      // 1. Article view floating "Back to Blogs" pill
       const backWrapper = document.getElementById('floating-back-wrapper');
       const floatingBackBtn = document.getElementById('floating-back-to-blogs-btn');
       const inlineBackBtn = document.getElementById('back-to-blogs-btn');
@@ -1349,7 +1308,6 @@
         floatingBackBtn.setAttribute('tabindex', showArticlePill ? '0' : '-1');
       }
 
-      // 2. Blogs list floating "Scroll to top" (left) + "Reset filters" (right) pills
       const blogsWrapper = document.getElementById('floating-blogs-wrapper');
       const scrollTopBtn = document.getElementById('floating-scroll-top-btn');
       const floatingResetBtn = document.getElementById('floating-reset-filters-btn');
@@ -1377,10 +1335,6 @@
       }
     }
 
-    /**
-     * Opens an individual blog post in the article reader view with Markdown rendering.
-     * @param {string} postId
-     */
     function openBlogArticle(postId) {
       const post = BLOG_POSTS.find((item) => item.id === postId) || BLOG_POSTS[0];
       if (!post) return;
@@ -1406,10 +1360,6 @@
       requestAnimationFrame(updateFloatingControls);
     }
 
-    /**
-     * Switches active navigation state and visible view between 'home', 'projects', 'blogs', and 'blog-article'.
-     * @param {'home'|'projects'|'blogs'|'blog-article'} viewName
-     */
     function setActiveView(viewName) {
       const homeView = document.getElementById('home-view');
       const projectsView = document.getElementById('projects-view');
@@ -1449,14 +1399,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Wrap initialization and start honsescan safely
-    try {
-      renderProjectsView();
-      renderBlogCategoryFilters();
-      renderBlogsList();
-      loadBlogPosts();
-
-      const brandHomeBtn = document.getElementById("brand-home-btn");
+    (function initNavigationAndApp() {
       const navHomeBtn = document.getElementById("nav-home-btn");
       const navProjectsBtn = document.getElementById("nav-projects-btn");
       const navBlogsBtn = document.getElementById("nav-blogs-btn");
@@ -1532,11 +1475,30 @@
       window.addEventListener("scroll", updateFloatingControls, { passive: true });
       window.addEventListener("resize", updateFloatingControls, { passive: true });
 
-      runHonseScan(4, true);
-    } catch (err) {
-      // Ensure honsescan still runs or clears the gate if an unexpected setup error occurs
-      runHonseScan(4, true).catch(() => revealPageAfterSuccess());
-    }
+      try {
+        setupGlobalAssetFallbacks(document);
+        renderProjectsView();
+        renderBlogCategoryFilters();
+        renderBlogsList();
+      } catch (err) {
+        console.error("Initialization error:", err);
+      }
+
+      (async () => {
+        try {
+          await loadAssetsWithCounter();
+        } catch {
+          hideAssetLoaderGate();
+          showHonseScanGate();
+          showToast("Notice: Some assets failed to load. Continuing...");
+        }
+        try {
+          await runHonseScan(4, true);
+        } catch {
+          revealPageAfterSuccess();
+        }
+      })();
+    })();
   </script>
 </body>
 </html>
