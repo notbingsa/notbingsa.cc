@@ -923,6 +923,7 @@
           );
           projectLoadStatus = 'loaded';
           renderProjectsView();
+          renderBlogCategoryFilters();
           showToast(source.label);
           return;
         }
@@ -1139,7 +1140,10 @@
       if (!container) return;
 
       const allCategories = Array.from(
-        new Set(BLOG_POSTS.flatMap((post) => post.categories || []))
+        new Set([
+          ...BLOG_POSTS.flatMap((post) => post.categories || []),
+          ...SITE_PROJECTS.map((project) => String(project.title || '').trim()).filter(Boolean)
+        ])
       );
 
       if (countBadge) {
